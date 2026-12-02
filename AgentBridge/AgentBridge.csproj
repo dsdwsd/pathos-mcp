@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PathosGameDir Condition="'$(PathosGameDir)' == ''">$(PATHOS_GAME_DIR)</PathosGameDir>
+    <PathosGameDir Condition="'$(PathosGameDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\Game\Pathos.dll')">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\Game'))</PathosGameDir>
+    <PathosVersionPrefix Condition="'$(PathosVersionPrefix)' == ''">w2026.0806.1358</PathosVersionPrefix>
+    <CopyToGame Condition="'$(CopyToGame)' == ''">true</CopyToGame>
+    <AssemblyName>$(PathosVersionPrefix).AgentBridgeExpansion</AssemblyName>
+    <RootNamespace>PathosAgentBridge</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Inv.Library">
+      <HintPath>$(PathosGameDir)\Inv.Library.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Inv.Platform">
+      <HintPath>$(PathosGameDir)\Inv.Platform.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Inv.PlatformW">
+      <HintPath>$(PathosGameDir)\Inv.PlatformW.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PathosLibrary">
+      <HintPath>$(PathosGameDir)\PathosLibrary.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PathosEngine">
+      <HintPath>$(PathosGameDir)\PathosEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Pathos">
+      <HintPath>$(PathosGameDir)\Pathos.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PathosOfficial">
+      <HintPath>$(PathosGameDir)\PathosOfficial.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidatePathosGameDir" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(PathosGameDir)' == '' or !Exists('$(PathosGameDir)\Pathos.dll')"
+           Text="PathosGameDir is not set or does not contain Pathos.dll (got '$(PathosGameDir)'). Pass -p:PathosGameDir=&quot;C:\path\to\Pathos&quot; or set the PATHOS_GAME_DIR environment variable." />
+  </Target>
+
+  <Target Name="CopyToGameExpansions" AfterTargets="Build" Condition="'$(CopyToGame)' == 'true' and Exists('$(PathosGameDir)\Expansions')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PathosGameDir)\Expansions" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(PathosGameDir)\Expansions" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+  </Target>
+</Project>

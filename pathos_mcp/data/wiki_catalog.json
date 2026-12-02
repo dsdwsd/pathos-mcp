@@ -1,0 +1,4590 @@
+{
+  "attributes": [
+    {
+      "code": "STR",
+      "name": "strength",
+      "zh": "力量",
+      "description": "Bulk muscle size and condition affects the damage you inflict as well as carrying capacity.",
+      "description_zh": "身体的矫健程度影响你的攻击力以及负重能力。",
+      "mechanics_zh": "近战命中与近战伤害加成(修正=(Score-10)//2，双手近战×2，狂暴×2，双手+狂暴=×4)、负重上限(影响是否失衡)、投掷距离与射程、推巨石/踢门。",
+      "good": "strong",
+      "bad": "weak"
+    },
+    {
+      "code": "DEX",
+      "name": "dexterity",
+      "zh": "敏捷",
+      "description": "Agility and hand-eye coordination affects your defence as well as skill with ranged weapons.",
+      "description_zh": "敏捷与手眼协调能力影响你的防御和使用远程武器的能力。",
+      "mechanics_zh": "远程/投掷命中与伤害加成(修正=(Score-10)//2，双手远程×2，狂暴÷2)、防御DC加成(受护甲DEX上限约束，生疏护甲锁0)、闪避射线(CheckBeamDodge)、拆陷阱成功率。",
+      "good": "agile",
+      "bad": "clumsy"
+    },
+    {
+      "code": "CON",
+      "name": "constitution",
+      "zh": "体质",
+      "description": "Core fitness and endurance affects your life potential and recovery rate.",
+      "description_zh": "身体的健康与承受能力决定你的生命值和生命回复速度。",
+      "mechanics_zh": "升级生命值加成、自然回血间隔(400/(CON+10)等)、饥饿饿死底线 -(20*CON+200)(低于-Threshold才饿死)、复活/反变形扣减1点CON(降至<=1不可再复活)。",
+      "good": "tough",
+      "bad": "fragile"
+    },
+    {
+      "code": "INT",
+      "name": "intelligence",
+      "zh": "智力",
+      "description": "Capacity for logic and self-awareness affects how much you learn from new experiences.",
+      "description_zh": "逻辑思考能力与认知能力决定你能从经历中获得多少经验。",
+      "mechanics_zh": "技能熟练度获取倍率(INT修正>0有rank/10概率双倍经验、<0有-rank/10概率减半)、法术习得成功率与法术学校经验增长 max(1, Lv*2+INT/WIS修正)、开锁失败经验(10+INT修正)。",
+      "good": "smart",
+      "bad": "stupid"
+    },
+    {
+      "code": "WIS",
+      "name": "wisdom",
+      "zh": "感知",
+      "description": "Common sense and understanding of the world affects your mana potential and recovery rate.",
+      "description_zh": "常识与对自然界的认知决定你的魔法值和魔法回复速度。",
+      "mechanics_zh": "升级法力值加成、自然回蓝速度、祈祷业力上限(WIS*25+1000)、部分法术经验与魔法抵抗检定辅助。",
+      "good": "wise",
+      "bad": "foolish"
+    },
+    {
+      "code": "CHA",
+      "name": "charisma",
+      "zh": "魅力",
+      "description": "Personality, charm and communication skills affects your commercial exchanges.",
+      "description_zh": "人格，魅力和交流技巧影响你所进行的交易。",
+      "mechanics_zh": "商店买卖价格乘数(±2%*CHA修正)、最大盟友/队伍人数上限(队长CHA修正+5)、魅惑/驯服/交涉相关成功率。",
+      "good": "attractive",
+      "bad": "repulsive"
+    }
+  ],
+  "properties": [
+    {
+      "name": "aggravation",
+      "zh": "好战",
+      "description": "Irritating disposition that provokes hostility and attracts unwanted attention.",
+      "description_zh": "你的出现激怒了地牢中的所有生物。",
+      "flags": []
+    },
+    {
+      "name": "appraisal",
+      "zh": "评价",
+      "description": "Assess the number of charges in an item when you pick it up.",
+      "description_zh": "你只要把物品捡起来就可以得知它可以被使用多少次。",
+      "flags": []
+    },
+    {
+      "name": "beatitude",
+      "zh": "祝福",
+      "description": "Sense the divine status of an item simply by picking it up.",
+      "description_zh": "你只要把物品捡起来就可以得知它的的圣灵属性。",
+      "flags": []
+    },
+    {
+      "name": "berserking",
+      "zh": "狂暴",
+      "description": "Unstable temperament leaves you perpetually on the brink of uncontrollable rage.",
+      "description_zh": "你觉得情绪不稳定，就好像随时能被暴怒控制一般。",
+      "flags": [
+        "Transient"
+      ]
+    },
+    {
+      "name": "blindness",
+      "zh": "失明",
+      "description": "Impairment of vision means you can only see things in a very close proximity.",
+      "description_zh": "视力损失，你只能看见离你非常近的物体。",
+      "flags": []
+    },
+    {
+      "name": "blinking",
+      "zh": "闪现",
+      "description": "Vanish and reappear a short distance away in the blink of an eye.",
+      "description_zh": "你的位置是不确定的，因此稍费工夫你就可以消失然后重新出现。",
+      "flags": []
+    },
+    {
+      "name": "cannibalism",
+      "zh": "食人",
+      "description": "Guilt-free consumption of flesh and organs from beings of your own kind.",
+      "description_zh": "你可以毫无顾忌与忧虑地吞噬你同族人的身体与内脏。",
+      "flags": []
+    },
+    {
+      "name": "clairvoyance",
+      "zh": "洞察",
+      "description": "Uncanny awareness of other entities beyond your immediate vicinity.",
+      "description_zh": "你对于地牢之中的其他生物有了一份警戒心。",
+      "flags": []
+    },
+    {
+      "name": "clarity",
+      "zh": "清晰",
+      "description": "Protection against deception, trickery and falsehoods that cloud the mind.",
+      "description_zh": "你的思维在对抗欺骗、诡计和假象上受到保护。",
+      "flags": []
+    },
+    {
+      "name": "conflict",
+      "zh": "冲突",
+      "description": "Incites aggression and violence in those around you, driving even normally peaceful entities to attack one another. Useful but dangerous, it demands caution and comes at the cost of increased nutritional needs.",
+      "description_zh": "你导致地牢中所有生物变得愤怒而暴力，甚至平时温顺的生物都会攻击彼此。这种能力既有用又危险，需要谨慎使用——同时你觉得你的营养值正被这种能力侵蚀。",
+      "flags": []
+    },
+    {
+      "name": "confusion",
+      "zh": "混乱",
+      "description": "Serious impairment of judgement and concentration. You may move or attack in unintended directions and cannot cast spells. Reading scrolls risks mispronouncing their words and producing unexpected effects, while studying books becomes impossible.",
+      "description_zh": "当你拥有混乱状态，你会发现做出决定变得艰难。你会朝非计划中的方向移动或攻击。你无法施展魔咒。在你阅读卷轴时会因为发音错误而获得不一样的效果。你无法集中注意力阅读一本书。",
+      "flags": [
+        "StaggerChance"
+      ]
+    },
+    {
+      "name": "dark vision",
+      "zh": "夜视",
+      "description": "Special vision that allows you to see warm-bodied entities in the darkness.",
+      "description_zh": "这种特殊视野使你能够看见地牢暗处拥有温暖身体的生物。",
+      "flags": []
+    },
+    {
+      "name": "deafness",
+      "zh": "失聪",
+      "description": "Profound hearing impairment that cuts you off from the audible world.",
+      "description_zh": "深度的听力损失，可以把从听觉世界中隔离开来。",
+      "flags": []
+    },
+    {
+      "name": "deflection",
+      "zh": "防护",
+      "description": "Shimmering magical shield surrounds your body, bolstering your defence and sometimes deflecting incoming missiles.",
+      "description_zh": "闪耀的魔法盾牌围绕你，增强你的防御水平。",
+      "flags": []
+    },
+    {
+      "name": "displacement",
+      "zh": "分身",
+      "description": "Visual distortion obscures your true position, making it harder for opponents to land physical and magical attacks.",
+      "description_zh": "你的身影和你所在的真实位置有时并不相同。这让你的对手更难击中你，同时也让一些魔法，比如能量波和打击有更小的几率击中你。",
+      "flags": []
+    },
+    {
+      "name": "fainting",
+      "zh": "昏迷",
+      "description": "Loss of consciousness usually caused by lack of food.",
+      "description_zh": "因为食物的缺乏造成的昏迷。",
+      "flags": []
+    },
+    {
+      "name": "fear",
+      "zh": "恐惧",
+      "description": "Gripped by terror, you cannot attack and are overcome by the urge to flee.",
+      "description_zh": "你被恐惧攫住，无法攻击，应该逃离。",
+      "flags": []
+    },
+    {
+      "name": "flight",
+      "zh": "飞行",
+      "description": "Fly above the ground, avoiding many types of traps.",
+      "description_zh": "从地面上空飞行而过，避免接触多种陷阱。",
+      "flags": []
+    },
+    {
+      "name": "free action",
+      "zh": "自由行动",
+      "description": "Protects you from effects that slow, paralyse or otherwise restrain your movement.",
+      "description_zh": "使你得以避免缓慢、麻痹以及其他束缚你行动的状态。",
+      "flags": []
+    },
+    {
+      "name": "fumbling",
+      "zh": "笨拙",
+      "description": "Unfortunate tendency to drop your weapon during combat and stumble on the stairs.",
+      "description_zh": "笨拙的行动让你在战斗中脱手你的武器，也可以让你错误地上下楼。",
+      "flags": []
+    },
+    {
+      "name": "hallucination",
+      "zh": "幻觉",
+      "description": "Distorted senses transform ordinary sights and sounds into absurd and nightmarish experiences.",
+      "description_zh": "你所看见的东西被扭曲了——你的意念把你所见之物歪曲为荒唐的、如噩梦般的形态。",
+      "flags": []
+    },
+    {
+      "name": "hunger",
+      "zh": "饥饿",
+      "description": "Consumed by the urge to eat, yet never leaves you fully satisfied.",
+      "description_zh": "你被巨大的进食欲望控制，并且知道你永远不会满足。",
+      "flags": []
+    },
+    {
+      "name": "invisibility",
+      "zh": "隐身",
+      "description": "Unseen by most, with only a faint distortion of light betraying your presence at close range.",
+      "description_zh": "这种状态下你几乎不会被看见。你的移动只造成光线的轻微扰动——只在你靠得很近的时候才会被察觉到。",
+      "flags": []
+    },
+    {
+      "name": "jumping",
+      "zh": "跳跃",
+      "description": "Powerful, spring-like legs allow you to leap great distances.",
+      "description_zh": "你的双腿充满力量蓄势待发，使你可以飞跃过很长的距离。",
+      "flags": []
+    },
+    {
+      "name": "levitation",
+      "zh": "漂浮",
+      "description": "Floating above the ground allows you avoid many types of traps. If only you could reach the floor at the same time.",
+      "description_zh": "对重力的违抗，对于避免落入陷阱很有帮助，但是你同时也无法够到地面。",
+      "flags": []
+    },
+    {
+      "name": "life regeneration",
+      "zh": "生命恢复",
+      "description": "Rapid healing and regrowth renew your body but a greatly increased metabolism leaves you hungrier than normal.",
+      "description_zh": "这是你身体的强大更新——通过频繁治愈和更生。你的新陈代谢大大提高，因此需要更多食物。",
+      "flags": []
+    },
+    {
+      "name": "lifesaving",
+      "zh": "生命拯救",
+      "description": "Revives you to half-health when you die at the cost of one point of constitution.",
+      "description_zh": "在你死亡的时候使你复活并拥有一半生命值，但会降低1点体质作为代价。",
+      "flags": []
+    },
+    {
+      "name": "mana regeneration",
+      "zh": "魔力恢复",
+      "description": "Rapid mana recovery restores your magical reserves at an increased rate but a greatly increased metabolism leaves you hungrier than normal.",
+      "description_zh": "魔法值的自然恢复速度更快。",
+      "flags": []
+    },
+    {
+      "name": "narcolepsy",
+      "zh": "嗜睡",
+      "description": "Sudden bouts of sleep that leave you unconscious until you wake naturally or are roused.",
+      "description_zh": "你会突然入睡，直到睡醒或者被弄醒。",
+      "flags": [
+        "Transient"
+      ]
+    },
+    {
+      "name": "paralysis",
+      "zh": "麻痹",
+      "description": "Muscles seized an unresponsive, leaving you motionless and defenceless.",
+      "description_zh": "你的肌肉僵硬，使你无法行动也无法防卫。",
+      "flags": []
+    },
+    {
+      "name": "petrifying",
+      "zh": "石化",
+      "description": "Growing stiff and rigid, almost like turning to stone. Movement becomes difficult and you feel brittle, as though the next blow could shatter you into a thousand pieces.",
+      "description_zh": "你的身体僵直难以活动，就好像它变成了岩石一样。你觉得所有活动都变得困难并且感觉脆弱，好像敌人的一击就可以将你粉碎。",
+      "flags": []
+    },
+    {
+      "name": "phasing",
+      "zh": "相位转移",
+      "description": "Partially shifted between planes, allowing you to pass effortlessly through walls, doors and boulders.",
+      "description_zh": "你的身体处于空间的间隙里，这意味着你可以轻而易举地穿过墙，门和大石头",
+      "flags": []
+    },
+    {
+      "name": "polymorph",
+      "zh": "变形",
+      "description": "Transform into another entity, gaining its advantages and disadvantages. If you perish while polymorphed, you will revert to your original form.",
+      "description_zh": "你会随机变成某种生物——包括所有可能带来的好处与坏处。比如你变成的生物可能有手又能飞并能吐出致命的能量波。当你取消你的变形的时候你总会回到最初的形态。",
+      "flags": []
+    },
+    {
+      "name": "polymorph control",
+      "zh": "变形控制",
+      "description": "Transform into an entity of your choice, limited to those you have already killed. Forcing a transformation comes at the cost of increased nutritional needs.",
+      "description_zh": "当你拥有变形控制的时候，你可以选择变成任何你已经杀死过的生物。进行变形需要消耗你的营养值。",
+      "flags": []
+    },
+    {
+      "name": "quickness",
+      "zh": "迅捷",
+      "description": "Increased speed allows you to move and attack more frequently.",
+      "description_zh": "速度的提高使你可以更频繁地移动与攻击。",
+      "flags": []
+    },
+    {
+      "name": "rage",
+      "zh": "暴怒",
+      "description": "Deranged with anger, you lash out at friend and foe alike without thought or reason.",
+      "description_zh": "你在愤怒之中疯狂，无理由并不经过思考地攻击你的盟友。",
+      "flags": []
+    },
+    {
+      "name": "reflection",
+      "zh": "反射",
+      "description": "Gaze and beam attacks are reflected back at the caster.",
+      "description_zh": "凝视与射线被反射回施加者身上。",
+      "flags": []
+    },
+    {
+      "name": "searching",
+      "zh": "搜索",
+      "description": "Heightened perception and awareness reveal secret doors and traps with ease.",
+      "description_zh": "你的警觉与探索力提高，你可以不费功夫地发现隐藏的门或陷阱。",
+      "flags": []
+    },
+    {
+      "name": "see invisible",
+      "zh": "隐身侦测",
+      "description": "Enhances your vision so you can see otherwise invisible creatures.",
+      "description_zh": "增强你的视野，使你能看见平常无法被看见的隐身怪物。",
+      "flags": []
+    },
+    {
+      "name": "sickness",
+      "zh": "疾病",
+      "description": "Affected by a terrible illness that brings strange symptoms and an overwhelming urge to vomit.",
+      "description_zh": "你得了一种症状奇怪的严重疾病，需要忍受呕吐的欲望。",
+      "flags": [
+        "Transient"
+      ]
+    },
+    {
+      "name": "silence",
+      "zh": "沉默",
+      "description": "Moving in eerie silence, unable to utter even a single syllable out loud.",
+      "description_zh": "你无声无息地移动着，无法吐出一个音节。",
+      "flags": []
+    },
+    {
+      "name": "sleeping",
+      "zh": "睡眠",
+      "description": "Asleep, resting peacefully. Possibly surrounded by monsters.",
+      "description_zh": "你矇眬欲睡，平静而眠——在一个充满怪物的地牢里。",
+      "flags": []
+    },
+    {
+      "name": "slippery",
+      "zh": "润滑",
+      "description": "Coated in a slick, oily resin that lets you slip effortlessly from grasping hands and snapping jaws.",
+      "description_zh": "你被光滑的油脂覆盖， 可以轻松的从爪子以及喉咙中滑出。",
+      "flags": []
+    },
+    {
+      "name": "slow digestion",
+      "zh": "缓慢代谢",
+      "description": "Slowed metabolism reduces your need for food and sustenance.",
+      "description_zh": "你的新陈代谢减缓，相比原来只需要很少的食物。",
+      "flags": []
+    },
+    {
+      "name": "slowness",
+      "zh": "缓慢",
+      "description": "Reduced speed causes you to move and attack less frequently.",
+      "description_zh": "速度的降低，使你无法像平常一样频繁移动与攻击。",
+      "flags": []
+    },
+    {
+      "name": "stealth",
+      "zh": "潜行",
+      "description": "Moving quietly, you can sneak up on sleeping monsters.",
+      "description_zh": "你在地牢中的脚步沉静无声，可以让你从睡眠中的怪物身边潜行而过。",
+      "flags": []
+    },
+    {
+      "name": "stunned",
+      "zh": "眩晕",
+      "description": "Severe disorientation leaves you staggering unpredictably and unable to perform even simple tasks.",
+      "description_zh": "当你拥有震荡状态，你根本无法走直线，并且无法进行一些需要协调的动作——有些像是混乱状态。",
+      "flags": [
+        "StaggerChance"
+      ]
+    },
+    {
+      "name": "sustain ability",
+      "zh": "能力维持",
+      "description": "Ability scores are locked in place, preventing both deterioration and improvement.",
+      "description_zh": "你的能力值被固定，既不能被降低也不能提升。",
+      "flags": []
+    },
+    {
+      "name": "telekinesis",
+      "zh": "念力控制",
+      "description": "Move objects without physical contact through the power of your mind.",
+      "description_zh": "不需要直接接触，使用念力控制物品。",
+      "flags": []
+    },
+    {
+      "name": "telepathy",
+      "zh": "心灵感应",
+      "description": "Sense the presence and location of other minds but only when they are beyond your sight.",
+      "description_zh": "这使你可以侦测到地牢中其他意志的存在与所处的地点，但只是在你无法看见的时候。",
+      "flags": []
+    },
+    {
+      "name": "teleportation",
+      "zh": "传送",
+      "description": "Transports you to another location on the current level. Uncontrolled teleportation takes you to a random destination, while controlled teleportation lets you choose your destination on the map.",
+      "description_zh": "这种状态可以传送你的角色到达地牢当前楼层的某一位置。不可控的传送会使你被传送到随机的地方并增强你旅程的不确定性。可控的传送可以按照你的意志将你传送到指定地方。",
+      "flags": []
+    },
+    {
+      "name": "teleport control",
+      "zh": "传送控制",
+      "description": "Choose when and where you teleport but only when teleportation occurs.",
+      "description_zh": "控制你想要传送去的地点和进行传送的时间。",
+      "flags": []
+    },
+    {
+      "name": "tunnelling",
+      "zh": "隧道挖掘",
+      "description": "Well equipped to dig tunnels and carve your own path.",
+      "description_zh": "你携带了足以让你挖出过道的装备，可以在地牢里开辟自己的道路。",
+      "flags": []
+    },
+    {
+      "name": "unchanging",
+      "zh": "不变",
+      "description": "Prevents polymorphing or reverting to your natural form, locking you in your current state.",
+      "description_zh": "阻止你变形，同时也阻止你变回你原来的形态。",
+      "flags": []
+    },
+    {
+      "name": "vitality",
+      "zh": "活力",
+      "description": "Resilient to all forms of natural and magical illness.",
+      "description_zh": "你的适应性很强，不会受到大多数自然或魔法的疾病影响。",
+      "flags": []
+    },
+    {
+      "name": "warning",
+      "zh": "警告",
+      "description": "Alerts you to nearby monsters beyond your field of vision and indicates their threat level.",
+      "description_zh": "给予你对于附近怪物以及他们危险程度的预先警告。",
+      "flags": []
+    }
+  ],
+  "elements": [
+    {
+      "name": "acid",
+      "zh": "强酸",
+      "description": "Complete resistance to acid and corrosive damage.",
+      "description_zh": "对强酸和腐蚀伤害的完全抗性。",
+      "destruction": false
+    },
+    {
+      "name": "cold",
+      "zh": "寒冷",
+      "description": "Complete resistance to cold and ice damage.",
+      "description_zh": "对严寒与冰冻伤害的完全抗性。",
+      "destruction": false
+    },
+    {
+      "name": "digging",
+      "zh": "挖掘",
+      "description": "",
+      "description_zh": "",
+      "destruction": false
+    },
+    {
+      "name": "disintegrate",
+      "zh": "解离",
+      "description": "Complete resistance to disintegration damage.",
+      "description_zh": "对解离伤害的完全抗性。",
+      "destruction": true
+    },
+    {
+      "name": "drain",
+      "zh": "吸取",
+      "description": "Complete resistance to life and mana draining effects.",
+      "description_zh": "对生命吸取与魔力吸取的完全抗性。",
+      "destruction": false
+    },
+    {
+      "name": "fire",
+      "zh": "火焰",
+      "description": "Complete resistance to fire and heat damage.",
+      "description_zh": "对烈焰与高温伤害的完全抗性。",
+      "destruction": false
+    },
+    {
+      "name": "force",
+      "zh": "力场",
+      "description": "",
+      "description_zh": "",
+      "destruction": false
+    },
+    {
+      "name": "magical",
+      "zh": "魔法",
+      "description": "Complete resistance to purely magical damage and effects.",
+      "description_zh": "对于纯粹魔法效果的保护。",
+      "destruction": false
+    },
+    {
+      "name": "necrotic",
+      "zh": "死灵",
+      "description": "",
+      "description_zh": "",
+      "destruction": false
+    },
+    {
+      "name": "petrify",
+      "zh": "石化",
+      "description": "Complete resistance to petrification effects.",
+      "description_zh": "对石化的完全抗性。",
+      "destruction": false
+    },
+    {
+      "name": "physical",
+      "zh": "物理",
+      "description": "",
+      "description_zh": "",
+      "destruction": false
+    },
+    {
+      "name": "poison",
+      "zh": "毒素",
+      "description": "Complete resistance to poison damage.",
+      "description_zh": "对毒素伤害的完全抗性。",
+      "destruction": false
+    },
+    {
+      "name": "shock",
+      "zh": "电击",
+      "description": "Complete resistance to electric and shock damage.",
+      "description_zh": "对雷电与电击伤害的完全抗性。",
+      "destruction": false
+    },
+    {
+      "name": "sleep",
+      "zh": "睡眠",
+      "description": "Prevents effects that would cast you into a magical slumber.",
+      "description_zh": "魔法造成的睡眠被你所抵抗。",
+      "destruction": false
+    },
+    {
+      "name": "water",
+      "zh": "水",
+      "description": "",
+      "description_zh": "",
+      "destruction": false
+    }
+  ],
+  "punishments": [
+    {
+      "name": "ball & chain",
+      "zh": "铁球和铁链",
+      "description": "",
+      "description_zh": ""
+    },
+    {
+      "name": "gluttony",
+      "zh": "暴食",
+      "description": "",
+      "description_zh": ""
+    },
+    {
+      "name": "illiteracy",
+      "zh": "文盲",
+      "description": "",
+      "description_zh": ""
+    },
+    {
+      "name": "ignoramus",
+      "zh": "漠然",
+      "description": "",
+      "description_zh": ""
+    },
+    {
+      "name": "malignant aura",
+      "zh": "邪恶气场",
+      "description": "",
+      "description_zh": ""
+    },
+    {
+      "name": "midas touch",
+      "zh": "点金手",
+      "description": "",
+      "description_zh": ""
+    },
+    {
+      "name": "psychosis",
+      "zh": "疯狂",
+      "description": "",
+      "description_zh": ""
+    },
+    {
+      "name": "shunning",
+      "zh": "神弃",
+      "description": "",
+      "description_zh": ""
+    },
+    {
+      "name": "thirst",
+      "zh": "饥渴",
+      "description": "",
+      "description_zh": ""
+    },
+    {
+      "name": "wanted",
+      "zh": "被通缉",
+      "description": "",
+      "description_zh": ""
+    }
+  ],
+  "afflictions": [
+    {
+      "name": "crabs",
+      "zh": "阴虱",
+      "description": "Something deeply unsettling is happening... down there.",
+      "description_zh": "有一种无法平息的感觉……在很深的地方。"
+    },
+    {
+      "name": "insomnia",
+      "zh": "insomnia",
+      "description": ".",
+      "description_zh": "."
+    },
+    {
+      "name": "mutation",
+      "zh": "mutation",
+      "description": "Groteseque changes are happening to your body.",
+      "description_zh": "Groteseque changes are happening to your body."
+    },
+    {
+      "name": "myopia",
+      "zh": "myopia",
+      "description": ".",
+      "description_zh": "."
+    },
+    {
+      "name": "nits",
+      "zh": "跳蚤",
+      "description": "You feel unclean and everything itches.",
+      "description_zh": "你感觉身上每个地方都痒痒的。"
+    },
+    {
+      "name": "poisoning",
+      "zh": "中毒",
+      "description": "Deadly venom courses through your veins.",
+      "description_zh": "毒液在你的体内流淌。"
+    },
+    {
+      "name": "rabies",
+      "zh": "狂犬病",
+      "description": "This viral disease causes inflammation of the brain and is spread by infected animals.",
+      "description_zh": "这种病毒性疾病会导致脑炎，通过被感染的动物传播"
+    },
+    {
+      "name": "reflux",
+      "zh": "恶心",
+      "description": "You have a dreadful case of stomach acid.",
+      "description_zh": "你的胃酸会经常回流出来。"
+    },
+    {
+      "name": "sliming",
+      "zh": "史莱姆化",
+      "description": "Your skin is sickly green and something is very wrong inside your stomach.",
+      "description_zh": "你的皮肤呈现病态的绿色，感到胃里十分不舒服。"
+    },
+    {
+      "name": "worms",
+      "zh": "蠕虫",
+      "description": "There is a gnawing sensation from deep inside your stomach.",
+      "description_zh": "在你胃的深处有一种噬咬感。"
+    }
+  ],
+  "classes": [
+    {
+      "name": "barbarian",
+      "zh": "barbarian",
+      "description": "Noble savages, hardened to battle by generations of survival in the unforgiving wilderness. They are not strangers to death's call; legends tell of their incredible strength and battle prowess with heavy weapons.",
+      "description_zh": "高贵的野蛮人，在残酷的野外经历数代的生存之后，他们变得在战斗中更加坚韧。他们对于面对死亡习以为常。传闻他们拥有极强的力量且能勇猛的使用极重的武器。",
+      "life_adv": "14, 1.d10(",
+      "mana_adv": "1, Dice.Fixed(1",
+      "attr_priority": [
+        "strength",
+        "constitution",
+        "dexterity",
+        "wisdom",
+        "charisma",
+        "intelligence"
+      ],
+      "races": [
+        "angel",
+        "demon",
+        "dracon",
+        "dwarf",
+        "elf",
+        "fairy",
+        "giant",
+        "gnome",
+        "lizardman",
+        "minotaur",
+        "orc",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "axe",
+          "club",
+          "dual_wielding",
+          "evocation",
+          "hammer",
+          "heavy_armour",
+          "heavy_blade",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "mace",
+          "medium_armour",
+          "medium_blade",
+          "pick",
+          "polearm",
+          "riding",
+          "spear",
+          "swimming"
+        ]
+      }
+    },
+    {
+      "name": "gladiator",
+      "zh": "gladiator",
+      "description": "Warrior slaves compelled to battle for the entertainment of raucous crowds, often to the death. Those that can survive this cauldron are trained into the most brutal of pit fighters.",
+      "description_zh": "被迫以战斗给喧嚣的群众取乐的奴隶，死亡是他们的旧友。在角斗场上的生存将他们磨炼成最残忍的角斗士。",
+      "life_adv": "14, 1.d9(",
+      "mana_adv": "1, Dice.Fixed(1",
+      "attr_priority": [
+        "dexterity",
+        "strength",
+        "constitution",
+        "wisdom",
+        "intelligence",
+        "charisma"
+      ],
+      "races": [
+        "dracon",
+        "dwarf",
+        "giant",
+        "gnome",
+        "lizardman",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "axe",
+          "club",
+          "dual_wielding",
+          "hammer",
+          "heavy_blade",
+          "light_armour",
+          "light_blade",
+          "mace",
+          "medium_armour",
+          "medium_blade",
+          "polearm",
+          "riding",
+          "spear",
+          "swimming",
+          "unarmed_combat",
+          "whip"
+        ]
+      }
+    },
+    {
+      "name": "bard",
+      "zh": "bard",
+      "description": "Charming minstrels, making their way through the world with their songs and stories. They are jacks-of-all-trades; alongside their troubadour talents, they dabble in both martial skills and spellcraft.",
+      "description_zh": "富有魅力的诗人，他们以诗歌与故事而闻名世界。同时他们对万物略知一二；排除开他们在诗歌上的天赋，他们也精通武术与法术。",
+      "life_adv": "10, 1.d7(",
+      "mana_adv": "4, 1.d2(",
+      "attr_priority": [
+        "charisma",
+        "dexterity",
+        "constitution",
+        "wisdom",
+        "intelligence",
+        "strength"
+      ],
+      "races": [
+        "angel",
+        "demon",
+        "dracon",
+        "dwarf",
+        "elf",
+        "fairy",
+        "giant",
+        "gnome",
+        "lizardman",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "bartering",
+          "clerical",
+          "crafting",
+          "crossbow",
+          "divination",
+          "dual_wielding",
+          "enchantment",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "locks",
+          "medium_armour",
+          "medium_blade",
+          "music",
+          "riding",
+          "swimming",
+          "whip"
+        ]
+      }
+    },
+    {
+      "name": "caveman",
+      "zh": "caveman",
+      "description": "Primitive but formidable survivalists who act solely on instinct, free from societal burdens and civilised morality. They are regarded as vicious predators and this fervour is matched in their loyalty to their kin.",
+      "description_zh": "原始却强大，且只依靠直觉的生存者，他们远离了来自社会的负担以及人类文明的道德约束。他们被当作是险恶的捕食者，且他们的热情与他们的近亲相似。",
+      "life_adv": "14, 1.d8(",
+      "mana_adv": "1, Dice.Fixed(1",
+      "attr_priority": [
+        "strength",
+        "constitution",
+        "dexterity",
+        "wisdom",
+        "charisma",
+        "intelligence"
+      ],
+      "races": [
+        "demon",
+        "dracon",
+        "dwarf",
+        "fairy",
+        "giant",
+        "gnome",
+        "halfling",
+        "lizardman",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "axe",
+          "bow",
+          "club",
+          "disc",
+          "flail",
+          "hammer",
+          "light_armour",
+          "light_blade",
+          "mace",
+          "medium_armour",
+          "medium_blade",
+          "polearm",
+          "sling",
+          "spear",
+          "staff",
+          "transmutation"
+        ]
+      }
+    },
+    {
+      "name": "convict",
+      "zh": "convict",
+      "description": "Escaped criminals who have spent so much of their life incarcerated that any trace of who or what they once were has all but vanished.",
+      "description_zh": "曾经在监狱里度过无数时日的逃犯，在监狱中的时日抹去了他们曾经的记忆以及掌握的技艺。",
+      "life_adv": "12, 1.d6(",
+      "mana_adv": "1, Dice.Fixed(1",
+      "attr_priority": [
+        "constitution",
+        "charisma",
+        "strength",
+        "wisdom",
+        "dexterity",
+        "intelligence"
+      ],
+      "races": [
+        "demon",
+        "dwarf",
+        "giant",
+        "gnome",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "Proficient": []
+      }
+    },
+    {
+      "name": "explorer",
+      "zh": "explorer",
+      "description": "Quintessential scientific researchers and dauntless historical investigators. Both brash and debonair, they seek out knowledge and accolades alike. They are curiously fond of whips and share a perplexing hatred towards serpents.",
+      "description_zh": "典型的科学家以及无畏的考古学家。他们高傲且自信， 他们寻求他们所认可的知识以及意见。 奇怪且令人困扰的是，他们喜爱鞭子，可他们同样讨厌蛇类。",
+      "life_adv": "11, 1.d7(",
+      "mana_adv": "1, Dice.Fixed(1",
+      "attr_priority": [
+        "strength",
+        "intelligence",
+        "wisdom",
+        "constitution",
+        "dexterity",
+        "charisma"
+      ],
+      "races": [
+        "demon",
+        "dwarf",
+        "elf",
+        "giant",
+        "gnome",
+        "minotaur",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "bartering",
+          "club",
+          "crafting",
+          "disc",
+          "divination",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "medium_armour",
+          "medium_blade",
+          "pick",
+          "riding",
+          "sling",
+          "spear",
+          "staff",
+          "swimming",
+          "whip"
+        ]
+      }
+    },
+    {
+      "name": "miner",
+      "zh": "miner",
+      "description": "Strongly built, tough and industrious workers who are more than capable in dangerous situations. Traditional practices and heavy tools are used to overcome obstacles in their pursuit of valuable gemstones.",
+      "description_zh": "体格健壮，这位强壮而努力的工人在危险环境中如鱼得水。他们在追寻珍贵宝石的路途中用练习与重型工具克服困难。",
+      "life_adv": "11, 1.d8(",
+      "mana_adv": "1, Dice.Fixed(1",
+      "attr_priority": [
+        "strength",
+        "constitution",
+        "wisdom",
+        "intelligence",
+        "charisma",
+        "dexterity"
+      ],
+      "races": [
+        "dwarf",
+        "giant",
+        "gnome",
+        "kobold",
+        "minotaur",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "bartering",
+          "club",
+          "crafting",
+          "firearms",
+          "hammer",
+          "heavy_armour",
+          "light_armour",
+          "literacy",
+          "medium_armour",
+          "pick",
+          "sling",
+          "transmutation",
+          "traps",
+          "unarmed_combat"
+        ]
+      }
+    },
+    {
+      "name": "gunslinger",
+      "zh": "gunslinger",
+      "description": "Restless desperados, driven by wanderlust and troubled by the haunting memories of those they could not protect. They are sly masters of lead and steel, hellbent on redemption and retribution.",
+      "description_zh": "陷入无尽绝望的迷途者， 被无法保护所想要保护的人或事物的记忆所困扰而流浪。他们是带着火药味硝烟的诡计师，在因果报应与救赎之中承受炼狱的考验。",
+      "life_adv": "11, 1.d7(",
+      "mana_adv": "1, Dice.One",
+      "attr_priority": [
+        "dexterity",
+        "constitution",
+        "charisma",
+        "strength",
+        "intelligence",
+        "wisdom"
+      ],
+      "races": [
+        "demon",
+        "dwarf",
+        "echo",
+        "fairy",
+        "giant",
+        "gnome",
+        "kobold",
+        "orc",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "bartering",
+          "crafting",
+          "dual_wielding",
+          "firearms",
+          "light_armour",
+          "light_blade",
+          "riding",
+          "whip"
+        ]
+      }
+    },
+    {
+      "name": "healer",
+      "zh": "healer",
+      "description": "Benevolent caretakers, always willing to lend a helping hand to the weak. Accustomed to dealing with illness, they are paragons of hygiene and cleanliness, purposed for aid. As such, they must rely on constant companionship to survive.",
+      "description_zh": "慈善的看护人，他们总会给予弱者援助。并对于对抗疾病已习以为常，他们是卫生与清洁的模范，并藉此以援助。不过也因此，他们需要依赖长期与他人的友谊而生存。",
+      "life_adv": "11, 1.d8(",
+      "mana_adv": "5, 1.d2(",
+      "attr_priority": [
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "strength",
+        "dexterity",
+        "charisma"
+      ],
+      "races": [
+        "angel",
+        "changeling",
+        "demon",
+        "dwarf",
+        "giant",
+        "gnome",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "bartering",
+          "clerical",
+          "club",
+          "crafting",
+          "dart",
+          "disc",
+          "enchantment",
+          "heavy_armour",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "medium_armour",
+          "medium_blade",
+          "necromancy",
+          "sling",
+          "spear",
+          "staff"
+        ]
+      }
+    },
+    {
+      "name": "hunter",
+      "zh": "hunter",
+      "description": "Professional marksmen who are obsessed with hunting the biggest game. Heavily equipped with firearms and the desire to build the most fantastical trophy collection.",
+      "description_zh": "痴迷于捕猎最高赏金猎物的职业射手。他们随身携带重火力，以及制作最奇幻的战利品的渴望。",
+      "life_adv": "11, 1.d7(",
+      "mana_adv": "1, Dice.One",
+      "attr_priority": [
+        "wisdom",
+        "constitution",
+        "dexterity",
+        "strength",
+        "charisma",
+        "intelligence"
+      ],
+      "races": [
+        "dwarf",
+        "giant",
+        "gnome",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "bartering",
+          "crafting",
+          "dual_wielding",
+          "firearms",
+          "light_armour",
+          "literacy",
+          "music",
+          "riding",
+          "swimming",
+          "traps"
+        ]
+      }
+    },
+    {
+      "name": "jester",
+      "zh": "jester",
+      "description": "Daft harlequins, always carrying a trick up their sleeves. Eclectic and eccentric; they are unassuming masters of chaos, adept in many bewildering talents.",
+      "description_zh": "戏剧中愚蠢的丑角，他们的袖中仿佛藏着不同的戏法并且风格迥异；他们否认自己是造成混乱的大师，可他们熟练可以使人迷惑的技巧。",
+      "life_adv": "11, 1.d6(",
+      "mana_adv": "3, 1.d2(",
+      "attr_priority": [
+        "charisma",
+        "intelligence",
+        "dexterity",
+        "constitution",
+        "strength",
+        "wisdom"
+      ],
+      "races": [
+        "angel",
+        "demon",
+        "dracon",
+        "dwarf",
+        "giant",
+        "gnome",
+        "lizardman",
+        "orc",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "bartering",
+          "disc",
+          "divination",
+          "enchantment",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "mace",
+          "music",
+          "swimming",
+          "whip"
+        ]
+      }
+    },
+    {
+      "name": "knight",
+      "zh": "knight",
+      "description": "Venerable men-at-arms clad in gleaming armour, renowned for their unyielding chivalry and conviction. They are high-born and are educated to be strategists and capable leaders on any battlefront.",
+      "description_zh": "受人尊敬的圣甲战士，他们因他们的身份与信念而受人尊敬， 他们皆出生于贵族并且受过良好的教育，能够在前线领导军队。",
+      "life_adv": "14, 1.d8(",
+      "mana_adv": "3, Dice.One",
+      "attr_priority": [
+        "strength",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "dexterity",
+        "charisma"
+      ],
+      "races": [
+        "demon",
+        "dracon",
+        "dwarf",
+        "echo",
+        "elf",
+        "fairy",
+        "giant",
+        "gnome",
+        "halfling",
+        "kobold",
+        "lizardman",
+        "minotaur",
+        "orc",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "axe",
+          "crossbow",
+          "dual_wielding",
+          "evocation",
+          "flail",
+          "hammer",
+          "heavy_armour",
+          "heavy_blade",
+          "lance",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "mace",
+          "medium_armour",
+          "medium_blade",
+          "polearm",
+          "riding",
+          "spear"
+        ]
+      }
+    },
+    {
+      "name": "monk",
+      "zh": "monk",
+      "description": "Pious scholars, oath-bound to their scripture. Although altruistic and good-natured, they are trained in martial arts so as to protect themselves and the canon they live by.",
+      "description_zh": "虔诚的学者，曾对他们的圣经起誓。尽管他们无私且温和，但他们仍会用武术来保护他们自己以及他们的信念。",
+      "life_adv": "12, 1.d8(",
+      "mana_adv": "4, 1.d2(",
+      "attr_priority": [
+        "strength",
+        "wisdom",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "charisma"
+      ],
+      "races": [
+        "demon",
+        "dracon",
+        "dwarf",
+        "giant",
+        "gnome",
+        "kobold",
+        "lizardman",
+        "minotaur",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "clerical",
+          "conjuration",
+          "crafting",
+          "light_armour",
+          "literacy",
+          "spear",
+          "unarmed_combat"
+        ]
+      }
+    },
+    {
+      "name": "mystic",
+      "zh": "mystic",
+      "description": "After many years of intense contemplation these soothsayers are ready to venture into the world. Masters of their own mind, they are capable of acts of formidable willpower.",
+      "description_zh": "经过多年的深思熟虑，这些占卜者准备出世冒险。掌握了自己的思想，他们能够以强大的意志力行动。",
+      "life_adv": "10, 1.d6(",
+      "mana_adv": "6, 1.d2(",
+      "attr_priority": [
+        "wisdom",
+        "charisma",
+        "intelligence",
+        "dexterity",
+        "constitution",
+        "strength"
+      ],
+      "races": [
+        "changeling",
+        "dwarf",
+        "echo",
+        "fairy",
+        "giant",
+        "gnome",
+        "kobold",
+        "minotaur",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "bartering",
+          "crafting",
+          "dart",
+          "divination",
+          "dual_wielding",
+          "enchantment",
+          "evocation",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "music",
+          "riding",
+          "sling",
+          "staff",
+          "swimming",
+          "transmutation"
+        ]
+      }
+    },
+    {
+      "name": "ninja",
+      "zh": "ninja",
+      "description": "Hidden agents, fleet-footed and schooled in many ancient arts of assassination. When all else fails, they are indubitably prepared to make swift escapes.",
+      "description_zh": "隐藏的间谍，他们行动灵敏并学习许多古老的刺杀艺术。当其他所有人失败时，他们会毫无疑问的迅速逃离。",
+      "life_adv": "11, 1.d7(",
+      "mana_adv": "1, Dice.One",
+      "attr_priority": [
+        "dexterity",
+        "strength",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ],
+      "races": [
+        "angel",
+        "demon",
+        "dwarf",
+        "fairy",
+        "giant",
+        "gnome",
+        "kobold",
+        "lizardman",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "disc",
+          "dual_wielding",
+          "enchantment",
+          "flail",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "locks",
+          "medium_blade",
+          "polearm",
+          "traps",
+          "unarmed_combat"
+        ]
+      }
+    },
+    {
+      "name": "paladin",
+      "zh": "paladin",
+      "description": "Sworn to uphold justice, these righteous warriors are dogmatic in pursuit of their sacred work. Classical martial skills are complemented by magical powers to protect the innocent and smite the wicked.",
+      "description_zh": "出于对心中正义的信仰，这些受人尊敬的战士追求于他们神圣的工作，他们用经典的武术搭配上魔力的补足来惩恶扬善。",
+      "life_adv": "13, 1.d8(",
+      "mana_adv": "6, Dice.One",
+      "attr_priority": [
+        "strength",
+        "charisma",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "dexterity"
+      ],
+      "races": [
+        "angel",
+        "dwarf",
+        "elf",
+        "giant",
+        "gnome",
+        "minotaur",
+        "orc",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "clerical",
+          "hammer",
+          "heavy_armour",
+          "heavy_blade",
+          "literacy",
+          "mace",
+          "medium_armour",
+          "medium_blade",
+          "riding"
+        ]
+      }
+    },
+    {
+      "name": "pirate",
+      "zh": "pirate",
+      "description": "Freebooting buccaneers, sailing the high seas and plundering many a merchant's vessel in their endless pursuit of riches and infamy. They are murderous cutthroats with little regard for anything but gold.",
+      "description_zh": "自由掠夺的海盗，他们远渡重洋，为了掠夺商人们的财产从而追求更多的财富，也因此遭受骂名。他们是冷血无情的杀手，只有金钱能吸引他们的注意力。",
+      "life_adv": "11, 1.d8(",
+      "mana_adv": "1, Dice.One",
+      "attr_priority": [
+        "constitution",
+        "dexterity",
+        "strength",
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ],
+      "races": [
+        "demon",
+        "dwarf",
+        "giant",
+        "gnome",
+        "lizardman",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "axe",
+          "bartering",
+          "crafting",
+          "dual_wielding",
+          "firearms",
+          "light_armour",
+          "light_blade",
+          "locks",
+          "medium_armour",
+          "medium_blade",
+          "music",
+          "spear",
+          "swimming",
+          "unarmed_combat"
+        ]
+      }
+    },
+    {
+      "name": "priest",
+      "zh": "priest",
+      "description": "Righteous clergymen, dedicated to a life of sacrifice and spreading the word of their almighty deities. Well-versed in divine magic and the judicial delivery of violence to those deemed unworthy of salvation.",
+      "description_zh": "受人尊重的牧师，他们的生命注定要奉献给全能的神灵。他们广知各种圣灵之术，也可对他们所认为无可救药的生物以武力来审判。",
+      "life_adv": "12, 1.d8(",
+      "mana_adv": "6, 1.d2(",
+      "attr_priority": [
+        "wisdom",
+        "constitution",
+        "strength",
+        "dexterity",
+        "intelligence",
+        "charisma"
+      ],
+      "races": [
+        "demon",
+        "dracon",
+        "dwarf",
+        "elf",
+        "fairy",
+        "giant",
+        "gnome",
+        "kobold",
+        "lizardman",
+        "minotaur",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "clerical",
+          "club",
+          "conjuration",
+          "crafting",
+          "divination",
+          "flail",
+          "hammer",
+          "light_armour",
+          "literacy",
+          "mace",
+          "medium_armour",
+          "necromancy",
+          "staff"
+        ]
+      }
+    },
+    {
+      "name": "templar",
+      "zh": "templar",
+      "description": "Questionably pious individuals from an ancient religious and military order. They abuse this power and influence to crusade against practitioners of the occult and supernatural beings.",
+      "description_zh": "虔诚值得怀疑的远古宗教/军队中的个人。他们滥用力量与影响力对邪教与超自然生物发起圣战。",
+      "life_adv": "12, 1.d9(",
+      "mana_adv": "1, Dice.One",
+      "attr_priority": [
+        "strength",
+        "dexterity",
+        "wisdom",
+        "constitution",
+        "charisma",
+        "intelligence"
+      ],
+      "races": [
+        "angel",
+        "dwarf",
+        "echo",
+        "elf",
+        "giant",
+        "gnome",
+        "kobold",
+        "minotaur",
+        "orc",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "clerical",
+          "club",
+          "crafting",
+          "dual_wielding",
+          "flail",
+          "hammer",
+          "heavy_armour",
+          "heavy_blade",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "mace",
+          "medium_armour",
+          "medium_blade",
+          "riding",
+          "spear",
+          "staff",
+          "swimming"
+        ]
+      }
+    },
+    {
+      "name": "reaver",
+      "zh": "reaver",
+      "description": "Corrupt and hateful souls, who are motivated by causing carnage and spreading chaos. Subject to uncontrollable bouts of rage, they bring doom and destruction to friend and foe alike.",
+      "description_zh": "这些腐烂且令人憎恶的灵魂仅能被屠杀以及混乱驱使，他们给盟友以及同类带来破坏以及毁灭。",
+      "life_adv": "18, 1.d12(",
+      "mana_adv": "1, Dice.Zero",
+      "attr_priority": [
+        "constitution",
+        "strength",
+        "dexterity",
+        "wisdom",
+        "charisma",
+        "intelligence"
+      ],
+      "races": [
+        "angel",
+        "demon",
+        "dracon",
+        "dwarf",
+        "elf",
+        "fairy",
+        "giant",
+        "gnome",
+        "halfling",
+        "lizardman",
+        "orc",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "axe",
+          "dual_wielding",
+          "hammer",
+          "heavy_armour",
+          "heavy_blade",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "mace",
+          "medium_armour",
+          "medium_blade",
+          "necromancy",
+          "unarmed_combat"
+        ]
+      }
+    },
+    {
+      "name": "ranger",
+      "zh": "ranger",
+      "description": "Wilderness sentinels who understand the true balance of the universe. With bow in hand, they have devoted their lives to protecting the forces of nature from the corrupting touch of civilisation.",
+      "description_zh": "狂野的哨兵，他们深知宇宙之间的真正平衡。他们执弓于手， 将自己献身于保护自然之力免受其它文明的腐蚀。",
+      "life_adv": "13, 1.d7(",
+      "mana_adv": "1, Dice.One",
+      "attr_priority": [
+        "strength",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ],
+      "races": [
+        "angel",
+        "demon",
+        "dracon",
+        "dwarf",
+        "elf",
+        "fairy",
+        "giant",
+        "gnome",
+        "kobold",
+        "lizardman",
+        "minotaur",
+        "orc",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "axe",
+          "bow",
+          "crafting",
+          "crossbow",
+          "dart",
+          "disc",
+          "divination",
+          "dual_wielding",
+          "flail",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "medium_armour",
+          "medium_blade",
+          "polearm",
+          "riding",
+          "sling",
+          "spear",
+          "swimming",
+          "traps"
+        ]
+      }
+    },
+    {
+      "name": "rogue",
+      "zh": "rogue",
+      "description": "Deft miscreants, conniving and quick with their wits. Through trial and error, they have learned that their best chance in avoiding the clutches of death is to stick to the shadows and outmanoeuvre their pursuers.",
+      "description_zh": "手脚麻利的大盗，他们放纵，敏捷且机智。通过不断的尝试与错误，他们学会以隐匿在暗影中来躲避追击者的追击以及死亡的魔爪。",
+      "life_adv": "10, 1.d7(",
+      "mana_adv": "1, Dice.One",
+      "attr_priority": [
+        "dexterity",
+        "strength",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ],
+      "races": [
+        "demon",
+        "dracon",
+        "dwarf",
+        "fairy",
+        "giant",
+        "gnome",
+        "halfling",
+        "lizardman",
+        "orc",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "bartering",
+          "club",
+          "crossbow",
+          "dart",
+          "disc",
+          "divination",
+          "dual_wielding",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "locks",
+          "mace",
+          "medium_blade",
+          "swimming",
+          "transmutation",
+          "traps"
+        ]
+      }
+    },
+    {
+      "name": "samurai",
+      "zh": "samurai",
+      "description": "Honourable warriors, who have dedicated their lives to an ancient code. Skilled in art of dual-wielding blades, they make fast work of their enemies.",
+      "description_zh": "充满荣耀的战士， 他们的生命中延续着古老传承的印记。他们精通双刃的艺术， 且会将对手快速解决。",
+      "life_adv": "13, 1.d8(",
+      "mana_adv": "1, Dice.One",
+      "attr_priority": [
+        "strength",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ],
+      "races": [
+        "demon",
+        "dwarf",
+        "fairy",
+        "giant",
+        "gnome",
+        "lizardman",
+        "orc",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "bow",
+          "clerical",
+          "disc",
+          "dual_wielding",
+          "evocation",
+          "flail",
+          "heavy_armour",
+          "heavy_blade",
+          "lance",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "medium_armour",
+          "medium_blade",
+          "polearm",
+          "riding"
+        ]
+      }
+    },
+    {
+      "name": "shaman",
+      "zh": "shaman",
+      "description": "Keepers of cosmic secrets, who derive their sacred powers from the spirit realms hidden from mortal eyes. They are compelled by dark forces and are adept at bending the material world to their will.",
+      "description_zh": "宇宙秘密的传承者，他们神圣的力量衍生于隐藏在平凡的双眼之下的精神领域。他们被黑暗力量迫使且精通将已知的物质世界按照他们的意愿扭曲。",
+      "life_adv": "10, 1.d6(",
+      "mana_adv": "5, 1.d2(",
+      "attr_priority": [
+        "wisdom",
+        "intelligence",
+        "strength",
+        "constitution",
+        "dexterity",
+        "charisma"
+      ],
+      "races": [
+        "angel",
+        "demon",
+        "dwarf",
+        "giant",
+        "gnome",
+        "lizardman",
+        "orc",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "axe",
+          "bartering",
+          "club",
+          "crafting",
+          "dart",
+          "divination",
+          "enchantment",
+          "evocation",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "necromancy",
+          "sling",
+          "staff"
+        ]
+      }
+    },
+    {
+      "name": "druid",
+      "zh": "druid",
+      "description": "Conductors of natural energies, these uniquely attuned spell casters derive their powers from the living world. Peaceful until threatened, they are unafraid to respond with animalistic savagery.",
+      "description_zh": "能够以独特的方式去调和自然能量奥秘的施法者，他们从生物世界中获得力量。他们儒雅随和，可一旦他们受到威胁，他们会无畏地用野性的残暴来反击。",
+      "life_adv": "10, 1.d6(",
+      "mana_adv": "5, 1.d2(",
+      "attr_priority": [
+        "wisdom",
+        "charisma",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "strength"
+      ],
+      "races": [
+        "dracon",
+        "dwarf",
+        "fairy",
+        "giant",
+        "gnome",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "bartering",
+          "club",
+          "conjuration",
+          "crafting",
+          "disc",
+          "divination",
+          "enchantment",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "polearm",
+          "riding",
+          "staff",
+          "swimming",
+          "transmutation",
+          "traps"
+        ]
+      }
+    },
+    {
+      "name": "tinker",
+      "zh": "tinker",
+      "description": "Devoted to understanding the essence of magic and the marvel of engineering, these adept craftsman crave both knowledge and resources. Whether directed by madness or genius, they are a capable adversary and a tenacious survivor.",
+      "description_zh": "献身于魔法之精华以及工程学之奇迹的熟练工匠，他们渴望知识以及资源。无论他们是天才还是鬼才，他们都会是一个强劲的对手以及打不死的小强。",
+      "life_adv": "12, 1.d6(",
+      "mana_adv": "1, 1.d2(",
+      "attr_priority": [
+        "dexterity",
+        "intelligence",
+        "constitution",
+        "wisdom",
+        "strength",
+        "charisma"
+      ],
+      "races": [
+        "dwarf",
+        "giant",
+        "gnome",
+        "kobold",
+        "plasmoid",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "bartering",
+          "club",
+          "crafting",
+          "crossbow",
+          "divination",
+          "enchantment",
+          "evocation",
+          "hammer",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "locks",
+          "mace",
+          "medium_armour",
+          "pick",
+          "transmutation",
+          "traps"
+        ]
+      }
+    },
+    {
+      "name": "tourist",
+      "zh": "tourist",
+      "description": "Happy-go-lucky travellers, committed to only the most authentic experiences. Quixotic and brave, they meticulously prepare with a wide variety of paraphernalia - yet remain ill-equipped for the perils they will soon face.",
+      "description_zh": "逍遥自在的游客，只认可最真实的经历。勇敢却不切实际，他们精心准备了一系列的工具 - 虽然仍不足以面对即将到来的危险。",
+      "life_adv": "8, 1.d6(",
+      "mana_adv": "1, Dice.One",
+      "attr_priority": [
+        "constitution",
+        "charisma",
+        "strength",
+        "dexterity",
+        "intelligence",
+        "wisdom"
+      ],
+      "races": [
+        "demon",
+        "dwarf",
+        "giant",
+        "gnome",
+        "minotaur",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "bartering",
+          "dart",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "swimming"
+        ]
+      }
+    },
+    {
+      "name": "valkyrie",
+      "zh": "valkyrie",
+      "description": "Champions of the winter realms, fierce and proud. Hardy and strong, they will boldly face any challenger until they meet a glorious death.",
+      "description_zh": "寒冬边境以内的领主，她们勇猛且高傲，坚韧且强壮。她们会直面任何挑战者直到充满荣耀地牺牲。",
+      "life_adv": "14, 1.d8(",
+      "mana_adv": "1, Dice.One",
+      "attr_priority": [
+        "strength",
+        "constitution",
+        "dexterity",
+        "wisdom",
+        "charisma",
+        "intelligence"
+      ],
+      "races": [
+        "demon",
+        "dracon",
+        "dwarf",
+        "fairy",
+        "giant",
+        "gnome",
+        "lizardman",
+        "plasmoid",
+        "robot",
+        "satyr"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "axe",
+          "dual_wielding",
+          "hammer",
+          "heavy_armour",
+          "heavy_blade",
+          "lance",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "medium_armour",
+          "medium_blade",
+          "pick",
+          "polearm",
+          "riding",
+          "spear",
+          "swimming"
+        ]
+      }
+    },
+    {
+      "name": "wizard",
+      "zh": "wizard",
+      "description": "Powerful sorcerers, lords of arcane knowledge and vanguards of psychic warfare. They are unrivalled in their mastery of nearly all schools of magic, augmented by a wide array of mystical devices.",
+      "description_zh": "强大的巫师， 他们是奥术之主以及精神领域的先行者。 他们有着无与伦比的可以精通几乎所有法术的能力。同时也被各种各样神秘的道具所加持。",
+      "life_adv": "10, 1.d6(",
+      "mana_adv": "6, 1.d2(",
+      "attr_priority": [
+        "intelligence",
+        "dexterity",
+        "charisma",
+        "wisdom",
+        "constitution",
+        "strength"
+      ],
+      "races": [
+        "demon",
+        "dracon",
+        "dwarf",
+        "echo",
+        "elf",
+        "fairy",
+        "giant",
+        "gnome",
+        "kobold",
+        "lizardman",
+        "minotaur",
+        "orc",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "bartering",
+          "club",
+          "crafting",
+          "dart",
+          "divination",
+          "enchantment",
+          "evocation",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "necromancy",
+          "sling",
+          "staff",
+          "transmutation"
+        ]
+      }
+    },
+    {
+      "name": "necromancer",
+      "zh": "necromancer",
+      "description": "Obsessed with blurring the line between life and death, these meddlers of dark forces prefer to associate with cadavers over the living. To some, the rituals are grotesque, but they see pure majesty in the manipulation of the natural order.",
+      "description_zh": "沉迷于模糊生死界线，这些黑暗力量的操纵者相比于接触生者更愿意接触死尸。对一些人而言，这些仪式很可怖，但他们在扭曲自然秩序中见到了纯粹的力量。",
+      "life_adv": "10, 1.d6(",
+      "mana_adv": "6, 1.d2(",
+      "attr_priority": [
+        "intelligence",
+        "constitution",
+        "dexterity",
+        "wisdom",
+        "strength",
+        "charisma"
+      ],
+      "races": [
+        "angel",
+        "demon",
+        "dwarf",
+        "echo",
+        "giant",
+        "gnome",
+        "lizardman",
+        "orc",
+        "robot",
+        "satyr",
+        "troll"
+      ],
+      "starting_skills": {
+        "proficient": [
+          "abjuration",
+          "conjuration",
+          "crafting",
+          "divination",
+          "enchantment",
+          "flail",
+          "light_armour",
+          "light_blade",
+          "literacy",
+          "mace",
+          "necromancy",
+          "staff",
+          "transmutation",
+          "whip"
+        ]
+      }
+    }
+  ],
+  "skills": [
+    {
+      "category": "Utility",
+      "name": "bartering",
+      "zh": "交易"
+    },
+    {
+      "category": "Utility",
+      "name": "crafting",
+      "zh": "工艺"
+    },
+    {
+      "category": "Utility",
+      "name": "dual wielding",
+      "zh": "副手武器"
+    },
+    {
+      "category": "Utility",
+      "name": "literacy",
+      "zh": "阅读"
+    },
+    {
+      "category": "Utility",
+      "name": "locks",
+      "zh": "开锁"
+    },
+    {
+      "category": "Utility",
+      "name": "music",
+      "zh": "演奏"
+    },
+    {
+      "category": "Utility",
+      "name": "riding",
+      "zh": "骑乘"
+    },
+    {
+      "category": "Utility",
+      "name": "swimming",
+      "zh": "游泳"
+    },
+    {
+      "category": "Utility",
+      "name": "traps",
+      "zh": "陷阱"
+    },
+    {
+      "category": "Defensive",
+      "name": "heavy armour",
+      "zh": "重甲"
+    },
+    {
+      "category": "Defensive",
+      "name": "medium armour",
+      "zh": "中甲"
+    },
+    {
+      "category": "Defensive",
+      "name": "light armour",
+      "zh": "轻甲"
+    },
+    {
+      "category": "Offensive",
+      "name": "axe",
+      "zh": "战斧"
+    },
+    {
+      "category": "Offensive",
+      "name": "disc",
+      "zh": "投掷物"
+    },
+    {
+      "category": "Offensive",
+      "name": "bow",
+      "zh": "弓"
+    },
+    {
+      "category": "Offensive",
+      "name": "club",
+      "zh": "棍棒"
+    },
+    {
+      "category": "Offensive",
+      "name": "crossbow",
+      "zh": "弩"
+    },
+    {
+      "category": "Offensive",
+      "name": "dart",
+      "zh": "飞镖"
+    },
+    {
+      "category": "Offensive",
+      "name": "firearms",
+      "zh": "火器"
+    },
+    {
+      "category": "Offensive",
+      "name": "flail",
+      "zh": "连枷"
+    },
+    {
+      "category": "Offensive",
+      "name": "hammer",
+      "zh": "战锤"
+    },
+    {
+      "category": "Offensive",
+      "name": "heavy blade",
+      "zh": "重刃"
+    },
+    {
+      "category": "Offensive",
+      "name": "lance",
+      "zh": "骑枪"
+    },
+    {
+      "category": "Offensive",
+      "name": "light blade",
+      "zh": "轻刃"
+    },
+    {
+      "category": "Offensive",
+      "name": "mace",
+      "zh": "钉头锤"
+    },
+    {
+      "category": "Offensive",
+      "name": "medium blade",
+      "zh": "中刃"
+    },
+    {
+      "category": "Offensive",
+      "name": "pick",
+      "zh": "鹤嘴锄"
+    },
+    {
+      "category": "Offensive",
+      "name": "polearm",
+      "zh": "长柄武器"
+    },
+    {
+      "category": "Offensive",
+      "name": "sling",
+      "zh": "投石器"
+    },
+    {
+      "category": "Offensive",
+      "name": "spear",
+      "zh": "矛"
+    },
+    {
+      "category": "Offensive",
+      "name": "staff",
+      "zh": "手杖"
+    },
+    {
+      "category": "Offensive",
+      "name": "unarmed combat",
+      "zh": "徒手格斗"
+    },
+    {
+      "category": "Offensive",
+      "name": "whip",
+      "zh": "鞭"
+    },
+    {
+      "category": "Mystical",
+      "name": "abjuration",
+      "zh": "防护术"
+    },
+    {
+      "category": "Mystical",
+      "name": "clerical",
+      "zh": "圣灵术"
+    },
+    {
+      "category": "Mystical",
+      "name": "conjuration",
+      "zh": "唤灵系"
+    },
+    {
+      "category": "Mystical",
+      "name": "divination",
+      "zh": "占卜术"
+    },
+    {
+      "category": "Mystical",
+      "name": "enchantment",
+      "zh": "控惑术"
+    },
+    {
+      "category": "Mystical",
+      "name": "evocation",
+      "zh": "塑能术"
+    },
+    {
+      "category": "Mystical",
+      "name": "necromancy",
+      "zh": "亡灵术"
+    },
+    {
+      "category": "Mystical",
+      "name": "transmutation",
+      "zh": "变化术"
+    }
+  ],
+  "races": [
+    {
+      "name": "angel",
+      "zh": "天使",
+      "diet": "herbivore",
+      "talents": [
+        "beatitude",
+        "flight"
+      ]
+    },
+    {
+      "name": "changeling",
+      "zh": "变形人",
+      "diet": "herbivore",
+      "talents": [
+        "dark_vision",
+        "polymorph",
+        "polymorph_control"
+      ]
+    },
+    {
+      "name": "demon",
+      "zh": "恶魔",
+      "diet": "carnivore",
+      "talents": [
+        "conflict",
+        "dark_vision"
+      ],
+      "resistances": [
+        "fire"
+      ]
+    },
+    {
+      "name": "dracon",
+      "zh": "龙裔",
+      "diet": "carnivore",
+      "talents": [
+        "dark_vision",
+        "flight"
+      ],
+      "resistances": [
+        "fire"
+      ]
+    },
+    {
+      "name": "dwarf",
+      "zh": "矮人",
+      "diet": "omnivore",
+      "talents": [
+        "dark_vision",
+        "searching",
+        "vitality"
+      ]
+    },
+    {
+      "name": "echo",
+      "zh": "灵体",
+      "diet": "inediate",
+      "talents": [
+        "invisibility",
+        "phasing"
+      ]
+    },
+    {
+      "name": "elf",
+      "zh": "精灵",
+      "diet": "omnivore",
+      "talents": [
+        "dark_vision",
+        "see_invisible"
+      ],
+      "resistances": [
+        "sleep"
+      ]
+    },
+    {
+      "name": "ettin",
+      "zh": "双头巨人",
+      "diet": "geophagy",
+      "talents": [
+        "dark_vision"
+      ]
+    },
+    {
+      "name": "fairy",
+      "zh": "妖精",
+      "diet": "omnivore",
+      "talents": [
+        "blinking",
+        "flight"
+      ],
+      "resistances": [
+        "magical"
+      ]
+    },
+    {
+      "name": "giant",
+      "zh": "巨人",
+      "diet": "geophagy",
+      "talents": [
+        "dark_vision"
+      ]
+    },
+    {
+      "name": "gnoll",
+      "zh": "豺狼人",
+      "diet": "carnivore",
+      "talents": [
+        "dark_vision",
+        "see_invisible"
+      ]
+    },
+    {
+      "name": "gnome",
+      "zh": "侏儒",
+      "diet": "omnivore",
+      "talents": [
+        "appraisal",
+        "dark_vision",
+        "slow_digestion"
+      ]
+    },
+    {
+      "name": "goblin",
+      "zh": "地精",
+      "diet": "omnivore",
+      "talents": [
+        "dark_vision"
+      ]
+    },
+    {
+      "name": "halfling",
+      "zh": "半身人",
+      "diet": "omnivore",
+      "talents": [
+        "dark_vision",
+        "searching",
+        "stealth"
+      ]
+    },
+    {
+      "name": "human",
+      "zh": "人类",
+      "diet": "omnivore"
+    },
+    {
+      "name": "kobold",
+      "zh": "狗头人",
+      "diet": "omnivore",
+      "talents": [
+        "dark_vision"
+      ],
+      "resistances": [
+        "poison"
+      ]
+    },
+    {
+      "name": "leprechaun",
+      "zh": "矮精灵",
+      "diet": "omnivore",
+      "talents": [
+        "blinking",
+        "teleportation"
+      ]
+    },
+    {
+      "name": "lizardman",
+      "zh": "蜥蜴人",
+      "diet": "omnivore",
+      "talents": [
+        "jumping",
+        "vitality"
+      ],
+      "resistances": [
+        "petrify"
+      ]
+    },
+    {
+      "name": "minotaur",
+      "zh": "牛头人",
+      "diet": "carnivore",
+      "talents": [
+        "berserking",
+        "clairvoyance",
+        "clarity",
+        "dark_vision"
+      ]
+    },
+    {
+      "name": "nymph",
+      "zh": "nymph"
+    },
+    {
+      "name": "ogre",
+      "zh": "食人魔",
+      "diet": "carnivore",
+      "talents": [
+        "dark_vision"
+      ]
+    },
+    {
+      "name": "orc",
+      "zh": "兽人",
+      "diet": "omnivore",
+      "talents": [
+        "cannibalism",
+        "dark_vision"
+      ],
+      "resistances": [
+        "poison"
+      ]
+    },
+    {
+      "name": "plasmoid",
+      "zh": "凝质体",
+      "diet": "organivore",
+      "talents": [
+        "slippery"
+      ],
+      "resistances": [
+        "acid",
+        "poison"
+      ],
+      "weaknesses": [
+        "cold",
+        "fire",
+        "shock"
+      ]
+    },
+    {
+      "name": "robot",
+      "zh": "机器人",
+      "diet": "metalivore",
+      "talents": [
+        "clarity",
+        "vitality"
+      ],
+      "resistances": [
+        "petrify"
+      ]
+    },
+    {
+      "name": "satyr",
+      "zh": "山羊人",
+      "diet": "omnivore",
+      "talents": [
+        "mana_regeneration"
+      ],
+      "resistances": [
+        "sleep"
+      ]
+    },
+    {
+      "name": "tortle",
+      "zh": "龟行者",
+      "diet": "omnivore",
+      "talents": [
+        "deflection"
+      ],
+      "resistances": [
+        "cold"
+      ]
+    },
+    {
+      "name": "troll",
+      "zh": "巨魔",
+      "diet": "geophagy",
+      "talents": [
+        "dark_vision",
+        "life_regeneration"
+      ]
+    },
+    {
+      "name": "unicorn",
+      "zh": "unicorn"
+    }
+  ],
+  "traps": [
+    {
+      "name": "acid trap",
+      "zh": "强酸陷阱",
+      "difficulty": 12,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "alarm trap",
+      "zh": "警报陷阱",
+      "difficulty": 5,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "amnesia trap",
+      "zh": "失忆陷阱",
+      "difficulty": 13,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "animation trap",
+      "zh": "活化陷阱",
+      "difficulty": 6,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "anti-magic field",
+      "zh": "反魔法场",
+      "difficulty": 12,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "ant hole",
+      "zh": "蚁穴口",
+      "difficulty": 8,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "arrow trap",
+      "zh": "箭矢陷阱",
+      "difficulty": 2,
+      "untrap_loot": [
+        "arrow"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "bear trap",
+      "zh": "捕熊夹",
+      "difficulty": 1,
+      "untrap_loot": [
+        "beartrap"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "bolt trap",
+      "zh": "弩箭陷阱",
+      "difficulty": 3,
+      "untrap_loot": [
+        "crossbow_bolt"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "caltrops",
+      "zh": "铁蒺藜",
+      "difficulty": 1,
+      "untrap_loot": [
+        "caltrops"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "dart trap",
+      "zh": "飞镖陷阱",
+      "difficulty": 1,
+      "untrap_loot": [
+        "dart",
+        "poison_dart"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "entropy trap",
+      "zh": "熵变陷阱",
+      "difficulty": 10,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "explosive trap",
+      "zh": "爆炸陷阱",
+      "difficulty": 6,
+      "untrap_loot": [
+        "land_mine"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "falling boulder trap",
+      "zh": "巨石陷阱",
+      "difficulty": 20,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "falling rock trap",
+      "zh": "落石陷阱",
+      "difficulty": 1,
+      "untrap_loot": [
+        "rock"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "fire trap",
+      "zh": "喷火陷阱",
+      "difficulty": 5,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "grease trap",
+      "zh": "油液陷阱",
+      "difficulty": 1,
+      "untrap_loot": [
+        "can_of_grease"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "hallucination trap",
+      "zh": "幻觉陷阱",
+      "difficulty": 3,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "hole",
+      "zh": "破洞",
+      "difficulty": 4,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "hunger trap",
+      "zh": "饥饿陷阱",
+      "difficulty": 11,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "ice trap",
+      "zh": "冰冻陷阱",
+      "difficulty": 7,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "level teleporter",
+      "zh": "楼层转送器",
+      "difficulty": 5,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "lightning trap",
+      "zh": "闪电陷阱",
+      "difficulty": 8,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "noxious pool",
+      "zh": "毒液池",
+      "difficulty": 7,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "pit",
+      "zh": "陷坑",
+      "difficulty": 1,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "polymorph trap",
+      "zh": "变形陷阱",
+      "difficulty": 8,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "poison gas trap",
+      "zh": "毒气陷阱",
+      "difficulty": 9,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "pressure plate",
+      "zh": "压力板",
+      "difficulty": 0,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "scything blade trap",
+      "zh": "镰刀陷阱",
+      "difficulty": 19,
+      "untrap_loot": [
+        "scimitar"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "shock trap",
+      "zh": "电击陷阱",
+      "difficulty": 18,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "silence trap",
+      "zh": "沉默陷阱",
+      "difficulty": 2,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "sleeping gas trap",
+      "zh": "催眠陷阱",
+      "difficulty": 2,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "spear trap",
+      "zh": "长矛陷阱",
+      "difficulty": 2,
+      "untrap_loot": [
+        "javelin"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "spiked pit",
+      "zh": "尖刺陷坑",
+      "difficulty": 5,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "squeaky board",
+      "zh": "发声板",
+      "difficulty": 1,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "trapdoor",
+      "zh": "陷阱门",
+      "difficulty": 1,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "teleporter",
+      "zh": "传送器",
+      "difficulty": 1,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "toxic trap",
+      "zh": "剧毒陷阱",
+      "difficulty": 15,
+      "untrap_loot": [],
+      "manual_untrap": true
+    },
+    {
+      "name": "water trap",
+      "zh": "喷水陷阱",
+      "difficulty": 1,
+      "untrap_loot": [
+        "book_of_blank_paper",
+        "potion_of_water",
+        "scroll_of_blank_paper"
+      ],
+      "manual_untrap": true
+    },
+    {
+      "name": "web",
+      "zh": "蛛网",
+      "difficulty": 7,
+      "untrap_loot": [],
+      "manual_untrap": true
+    }
+  ],
+  "shrines": [
+    {
+      "name": "holy shrine",
+      "zh": "祭坛",
+      "boons": [
+        {
+          "boon": "divine",
+          "zh": "神圣",
+          "karma": 50,
+          "description": "Learn the divine status of all carried items."
+        },
+        {
+          "boon": "rejuvenate",
+          "zh": "返老还童",
+          "karma": 100,
+          "description": "Heal damage and recover mana for yourself and your steed if mounted."
+        },
+        {
+          "boon": "remove curse",
+          "zh": "去除诅咒",
+          "karma": 200,
+          "description": "Remove the curse on one equipped or carried item."
+        },
+        {
+          "boon": "bless",
+          "zh": "祝福",
+          "karma": 250,
+          "description": "Bless one item in your inventory or on the ground."
+        },
+        {
+          "boon": "purify",
+          "zh": "净化",
+          "karma": 150,
+          "description": "Restore any lost ability and remove any negative transient conditions."
+        },
+        {
+          "boon": "raise dead",
+          "zh": "亡灵再起",
+          "karma": 750,
+          "description": "Return a corpse back to life."
+        }
+      ]
+    },
+    {
+      "name": "dark sepulchre",
+      "zh": "黑暗圣殿",
+      "boons": [
+        {
+          "boon": "corpse wish",
+          "zh": "请求尸体",
+          "karma": 100,
+          "description": "Request a fresh corpse with no questions asked."
+        },
+        {
+          "boon": "tinned meat",
+          "zh": "罐装肉块",
+          "karma": 150,
+          "description": "Butcher a corpse into an easy to carry container."
+        },
+        {
+          "boon": "animate dead",
+          "zh": "死者复苏",
+          "karma": 500,
+          "description": "Reanimate a corpse as a loyal revenant."
+        },
+        {
+          "boon": "undead army",
+          "zh": "不死大军",
+          "karma": 750,
+          "description": "Call upon the undead to fight for you."
+        },
+        {
+          "boon": "nightmare steed",
+          "zh": "夜魇坐骑",
+          "karma": 1000,
+          "description": "Summon a powerful steed from the underworld."
+        }
+      ]
+    },
+    {
+      "name": "sacred grove",
+      "zh": "神圣森林",
+      "boons": [
+        {
+          "boon": "erase",
+          "zh": "抹除",
+          "karma": 50,
+          "description": "Erase the magic from a potion, scroll or book."
+        },
+        {
+          "boon": "hatch",
+          "zh": "孵化",
+          "karma": 100,
+          "description": "Hatch an egg and become a parent."
+        },
+        {
+          "boon": "grow",
+          "zh": "成长",
+          "karma": 200,
+          "description": "Use nature magic to grow the power of your ally."
+        },
+        {
+          "boon": "bless",
+          "zh": "祝福",
+          "karma": 250,
+          "description": "Bless one item in your inventory or on the ground."
+        },
+        {
+          "boon": "unicorn friend",
+          "zh": "独角兽伙伴",
+          "karma": 500,
+          "description": "Ask for a unicorn to join your party."
+        },
+        {
+          "boon": "fantastical beast",
+          "zh": "神奇动物",
+          "karma": 750,
+          "description": "Summon a tame forest beast as your ally."
+        }
+      ]
+    },
+    {
+      "name": "mystic coven",
+      "zh": "神秘据点",
+      "boons": [
+        {
+          "boon": "place curse",
+          "zh": "诅咒",
+          "karma": 50,
+          "description": "Place a curse on one equipped or carried item."
+        },
+        {
+          "boon": "scribe",
+          "zh": "撰写",
+          "karma": 250,
+          "description": "Write a random scroll onto your blank paper."
+        },
+        {
+          "boon": "brew",
+          "zh": "酿造",
+          "karma": 250,
+          "description": "Brew a random potion into your bottle of water."
+        },
+        {
+          "boon": "polymorph",
+          "zh": "变形",
+          "karma": 500,
+          "description": "Request one cast of the polymorph spell."
+        },
+        {
+          "boon": "teach spell",
+          "zh": "传授咒语",
+          "karma": 750,
+          "description": "Learn how to cast a random spell."
+        }
+      ]
+    },
+    {
+      "name": "craft station",
+      "zh": "制作站点",
+      "boons": [
+        {
+          "boon": "assess",
+          "zh": "评估",
+          "karma": 50,
+          "description": "Determine the enchantment and charges of all carried items."
+        },
+        {
+          "boon": "rename",
+          "zh": "重命名",
+          "karma": 100,
+          "description": "Rename an item for vanity and as a small protection against cancellation."
+        },
+        {
+          "boon": "enlighten",
+          "zh": "启蒙",
+          "karma": 100,
+          "description": "Learn the name of one random unknown item."
+        },
+        {
+          "boon": "cancel",
+          "zh": "撤销",
+          "karma": 250,
+          "description": "Remove all magic from an item."
+        },
+        {
+          "boon": "recharge",
+          "zh": "充能",
+          "karma": 250,
+          "description": "Partially recharge a spent item."
+        },
+        {
+          "boon": "reforge",
+          "zh": "重铸",
+          "karma": 500,
+          "description": "Convert one item into a random alternative of the same type."
+        },
+        {
+          "boon": "enchant",
+          "zh": "附魔",
+          "karma": 500,
+          "description": "Upgrade an item or increase its power."
+        },
+        {
+          "boon": "replicate",
+          "zh": "复制",
+          "karma": 1000,
+          "description": "Make an imitation copy of an item."
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "adamantine",
+      "zh": "精金",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "air",
+      "zh": "空气",
+      "element": "physical",
+      "corporeal": false,
+      "weaknesses": []
+    },
+    {
+      "name": "animal",
+      "zh": "动物",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "bone",
+      "zh": "骨头",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "clay",
+      "zh": "黏土",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": [
+        "digging"
+      ]
+    },
+    {
+      "name": "cloth",
+      "zh": "衣料",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "copper",
+      "zh": "黄铜",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "crystal",
+      "zh": "水晶",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "electricity",
+      "zh": "电",
+      "element": "shock",
+      "corporeal": false,
+      "weaknesses": []
+    },
+    {
+      "name": "ether",
+      "zh": "以太",
+      "element": "physical",
+      "corporeal": false,
+      "weaknesses": []
+    },
+    {
+      "name": "fire",
+      "zh": "火",
+      "element": "fire",
+      "corporeal": false,
+      "weaknesses": []
+    },
+    {
+      "name": "fruit",
+      "zh": "水果",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "gemstone",
+      "zh": "宝石",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "glass",
+      "zh": "玻璃",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "gold",
+      "zh": "黄金",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "hide",
+      "zh": "皮毛",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "ice",
+      "zh": "冰",
+      "element": "cold",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "iron",
+      "zh": "铁",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "lava",
+      "zh": "岩浆",
+      "element": "fire",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "leather",
+      "zh": "皮革",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "mithril",
+      "zh": "秘银",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "paper",
+      "zh": "纸",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "plastic",
+      "zh": "塑料",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "platinum",
+      "zh": "白金",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "sand",
+      "zh": "沙子",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": [
+        "digging"
+      ]
+    },
+    {
+      "name": "silver",
+      "zh": "白银",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "stone",
+      "zh": "岩石",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": [
+        "digging"
+      ]
+    },
+    {
+      "name": "tin",
+      "zh": "锡",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "vegetable",
+      "zh": "蔬菜",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "water",
+      "zh": "水",
+      "element": "water",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "wax",
+      "zh": "蜡",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    },
+    {
+      "name": "wood",
+      "zh": "木头",
+      "element": "physical",
+      "corporeal": true,
+      "weaknesses": []
+    }
+  ],
+  "evolutions": [
+    {
+      "chain": [
+        "giant tick",
+        "giant flea",
+        "giant louse"
+      ],
+      "chain_zh": [
+        "巨蜱",
+        "巨蚤",
+        "巨虱"
+      ]
+    },
+    {
+      "chain": [
+        "migo drone",
+        "migo warrior"
+      ],
+      "chain_zh": [
+        "米戈工蜂",
+        "米戈战士"
+      ]
+    },
+    {
+      "chain": [
+        "bat",
+        "giant bat"
+      ],
+      "chain_zh": [
+        "蝙蝠",
+        "巨蝙蝠"
+      ]
+    },
+    {
+      "chain": [
+        "fledgling raven",
+        "juvenile raven",
+        "adult raven"
+      ],
+      "chain_zh": [
+        "羽翼未丰的乌鸦",
+        "幼乌鸦",
+        "成年乌鸦"
+      ]
+    },
+    {
+      "chain": [
+        "/*chicken",
+        "*/chickatrice",
+        "cockatrice"
+      ],
+      "chain_zh": [
+        "/*chicken",
+        "*/chickatrice",
+        "鸡头蛇怪"
+      ]
+    },
+    {
+      "chain": [
+        "dingo puppy",
+        "dingo",
+        "large dingo"
+      ],
+      "chain_zh": [
+        "幼野犬",
+        "野犬",
+        "大野狗"
+      ]
+    },
+    {
+      "chain": [
+        "little dog",
+        "dog",
+        "large dog"
+      ],
+      "chain_zh": [
+        "小狗",
+        "狗",
+        "巨犬"
+      ]
+    },
+    {
+      "chain": [
+        "hell hound pup",
+        "hell hound"
+      ],
+      "chain_zh": [
+        "地狱犬幼崽",
+        "地狱犬"
+      ]
+    },
+    {
+      "chain": [
+        "winter wolf cub",
+        "winter wolf"
+      ],
+      "chain_zh": [
+        "雪狼幼崽",
+        "雪狼"
+      ]
+    },
+    {
+      "chain": [
+        "elf lord",
+        "elf king"
+      ],
+      "chain_zh": [
+        "精灵君主",
+        "精灵王"
+      ]
+    },
+    {
+      "chain": [
+        "kitten",
+        "housecat",
+        "large cat"
+      ],
+      "chain_zh": [
+        "小猫",
+        "家猫",
+        "巨猫"
+      ]
+    },
+    {
+      "chain": [
+        "shadow",
+        "shade"
+      ],
+      "chain_zh": [
+        "暗影",
+        "阴影"
+      ]
+    },
+    {
+      "chain": [
+        "gnoll",
+        "gnoll warrior",
+        "gnoll chieftain"
+      ],
+      "chain_zh": [
+        "豺狼人",
+        "豺狼人战士",
+        "豺狼人酋长"
+      ]
+    },
+    {
+      "chain": [
+        "gnome thief",
+        "gnome lord",
+        "gnome warrior",
+        "gnome king"
+      ],
+      "chain_zh": [
+        "侏儒盗贼",
+        "侏儒君主",
+        "侏儒战士",
+        "侏儒之王"
+      ]
+    },
+    {
+      "chain": [
+        "keystone kop",
+        "keystone sergeant",
+        "keystone lieutenant",
+        "keystone captain"
+      ],
+      "chain_zh": [
+        "假警察",
+        "假警察中士",
+        "假警察中尉",
+        "假警察上尉"
+      ]
+    },
+    {
+      "chain": [
+        "soldier",
+        "lieutenant",
+        "captain"
+      ],
+      "chain_zh": [
+        "士兵",
+        "中尉",
+        "上尉"
+      ]
+    },
+    {
+      "chain": [
+        "watchman",
+        "watch captain"
+      ],
+      "chain_zh": [
+        "看守人",
+        "看守人长官"
+      ]
+    },
+    {
+      "chain": [
+        "deep one",
+        "deeper one",
+        "deepest one"
+      ],
+      "chain_zh": [
+        "深潜者",
+        "更深潜者",
+        "最深潜者"
+      ]
+    },
+    {
+      "chain": [
+        "dwarf thief",
+        "dwarf warrior",
+        "dwarf lord",
+        "dwarf king"
+      ],
+      "chain_zh": [
+        "矮人盗贼",
+        "矮人战士",
+        "矮人君主",
+        "矮人之王"
+      ]
+    },
+    {
+      "chain": [
+        "mind flayer",
+        "master mind flayer"
+      ],
+      "chain_zh": [
+        "夺心魔",
+        "夺心魔大师"
+      ]
+    },
+    {
+      "chain": [
+        "manes",
+        "lemure"
+      ],
+      "chain_zh": [
+        "阴魂",
+        "劣魔"
+      ]
+    },
+    {
+      "chain": [
+        "imp",
+        "blood imp"
+      ],
+      "chain_zh": [
+        "小恶魔",
+        "血色恶魔"
+      ]
+    },
+    {
+      "chain": [
+        "kobold scout",
+        "large kobold",
+        "kobold lord",
+        "kobold king"
+      ],
+      "chain_zh": [
+        "狗头人侦察兵",
+        "巨狗头人",
+        "狗头人君主",
+        "狗头人之王"
+      ]
+    },
+    {
+      "chain": [
+        "lich",
+        "demilich",
+        "master lich",
+        "archlich"
+      ],
+      "chain_zh": [
+        "巫妖",
+        "半巫妖",
+        "巫妖大师",
+        "archlich"
+      ]
+    },
+    {
+      "chain": [
+        "lizardman warrior",
+        "lizardman berserker",
+        "lizardman chieftain"
+      ],
+      "chain_zh": [
+        "蜥蜴人战士",
+        "蜥蜴人狂战士",
+        "蜥蜴人头领"
+      ]
+    },
+    {
+      "chain": [
+        "baby crocodile",
+        "crocodile"
+      ],
+      "chain_zh": [
+        "幼鳄鱼",
+        "鳄鱼"
+      ]
+    },
+    {
+      "chain": [
+        "pile of killer coins",
+        "large pile of killer coins",
+        "huge pile of killer coins"
+      ],
+      "chain_zh": [
+        "杀手金币堆",
+        "大型杀手金币堆",
+        "巨型杀手金币"
+      ]
+    },
+    {
+      "chain": [
+        "small mimic",
+        "large mimic",
+        "giant mimic"
+      ],
+      "chain_zh": [
+        "小型拟态魔",
+        "大型拟态魔",
+        "巨型拟态魔"
+      ]
+    },
+    {
+      "chain": [
+        "black naga hatchling",
+        "black naga"
+      ],
+      "chain_zh": [
+        "黑色幼娜迦",
+        "黑色娜迦"
+      ]
+    },
+    {
+      "chain": [
+        "golden naga hatchling",
+        "golden naga"
+      ],
+      "chain_zh": [
+        "金色幼娜迦",
+        "金色娜迦"
+      ]
+    },
+    {
+      "chain": [
+        "guardian naga hatchling",
+        "guardian naga"
+      ],
+      "chain_zh": [
+        "幼娜迦守护者",
+        "娜迦守护者"
+      ]
+    },
+    {
+      "chain": [
+        "red naga hatchling",
+        "red naga"
+      ],
+      "chain_zh": [
+        "红色幼娜迦",
+        "红色娜迦"
+      ]
+    },
+    {
+      "chain": [
+        "ogre",
+        "ogre lord",
+        "ogre king"
+      ],
+      "chain_zh": [
+        "食人魔",
+        "食人魔君主",
+        "食人魔之王"
+      ]
+    },
+    {
+      "chain": [
+        "orc grunt",
+        "orc warrior",
+        "orc captain"
+      ],
+      "chain_zh": [
+        "低吼兽人",
+        "兽人勇士",
+        "兽人长官"
+      ]
+    },
+    {
+      "chain": [
+        "jabberwock",
+        "vorpal jabberwock"
+      ],
+      "chain_zh": [
+        "炸脖龙",
+        "断头炸脖龙"
+      ]
+    },
+    {
+      "chain": [
+        "shoggoth",
+        "giant shoggoth"
+      ],
+      "chain_zh": [
+        "修格斯",
+        "巨修格斯"
+      ]
+    },
+    {
+      "chain": [
+        "lamb",
+        "sheep"
+      ],
+      "chain_zh": [
+        "羊羔",
+        "绵羊"
+      ]
+    },
+    {
+      "chain": [
+        "sewer rat",
+        "giant rat",
+        "black rat",
+        "pack rat",
+        "rat king"
+      ],
+      "chain_zh": [
+        "褐鼠",
+        "巨鼠",
+        "黑鼠",
+        "包囊鼠",
+        "鼠之王"
+      ]
+    },
+    {
+      "chain": [
+        "cave spider",
+        "giant spider"
+      ],
+      "chain_zh": [
+        "洞穴蜘蛛",
+        "巨蜘蛛"
+      ]
+    },
+    {
+      "chain": [
+        "pony",
+        "horse",
+        "warhorse"
+      ],
+      "chain_zh": [
+        "小马",
+        "马",
+        "战马"
+      ]
+    },
+    {
+      "chain": [
+        "vampire",
+        "vampire lord",
+        "vampire king"
+      ],
+      "chain_zh": [
+        "吸血鬼",
+        "吸血鬼君主",
+        "吸血鬼之王"
+      ]
+    },
+    {
+      "chain": [
+        "baby long worm",
+        "long worm"
+      ],
+      "chain_zh": [
+        "幼长蠕虫",
+        "长蠕虫"
+      ]
+    },
+    {
+      "chain": [
+        "baby purple worm",
+        "purple worm"
+      ],
+      "chain_zh": [
+        "幼紫蠕虫",
+        "紫虫"
+      ]
+    },
+    {
+      "chain": [
+        "larva",
+        "maggot",
+        "dung worm"
+      ],
+      "chain_zh": [
+        "幼虫",
+        "蝇蛆",
+        "地牢蠕虫"
+      ]
+    },
+    {
+      "chain": [
+        "monkey",
+        "ape",
+        "carnivorous ape"
+      ],
+      "chain_zh": [
+        "猴子",
+        "猿",
+        "食肉猿"
+      ]
+    },
+    {
+      "chain": [
+        "ghast",
+        "ghoul"
+      ],
+      "chain_zh": [
+        "妖鬼",
+        "食尸鬼"
+      ]
+    },
+    {
+      "chain": [
+        "spark bug",
+        "arc bug",
+        "lightning bug"
+      ],
+      "chain_zh": [
+        "火花虫",
+        "电弧虫",
+        "闪电虫"
+      ]
+    },
+    {
+      "chain": [
+        "yeoman",
+        "yeoman warder",
+        "chief yeoman warder"
+      ],
+      "chain_zh": [
+        "自耕农",
+        "自耕农看守",
+        "自耕农看守长"
+      ]
+    },
+    {
+      "chain": [
+        "earth seeker",
+        "earth binder",
+        "earth maker"
+      ],
+      "chain_zh": [
+        "大地侍徒",
+        "大地使者",
+        "大地法师"
+      ]
+    },
+    {
+      "chain": [
+        "flame seeker",
+        "flame binder",
+        "flame maker"
+      ],
+      "chain_zh": [
+        "火源侍徒",
+        "烈火使者",
+        "炎狱法师"
+      ]
+    },
+    {
+      "chain": [
+        "frost seeker",
+        "frost binder",
+        "frost maker"
+      ],
+      "chain_zh": [
+        "冰冻侍徒",
+        "极冰使者",
+        "冰暴法师"
+      ]
+    },
+    {
+      "chain": [
+        "shock seeker",
+        "shock binder",
+        "shock maker"
+      ],
+      "chain_zh": [
+        "电光侍徒",
+        "闪电使者",
+        "雷暴法师"
+      ]
+    },
+    {
+      "chain": [
+        "water seeker",
+        "water binder",
+        "water maker"
+      ],
+      "chain_zh": [
+        "水源侍徒",
+        "水系使者",
+        "海啸法师"
+      ]
+    },
+    {
+      "chain": [
+        "earth sphere",
+        "earth elemental"
+      ],
+      "chain_zh": [
+        "泥岩球",
+        "地元素"
+      ]
+    },
+    {
+      "chain": [
+        "flame sphere",
+        "fire elemental"
+      ],
+      "chain_zh": [
+        "火焰球",
+        "火元素"
+      ]
+    },
+    {
+      "chain": [
+        "frost sphere",
+        "ice elemental"
+      ],
+      "chain_zh": [
+        "冰冻球",
+        "冰元素"
+      ]
+    },
+    {
+      "chain": [
+        "shock sphere",
+        "air elemental"
+      ],
+      "chain_zh": [
+        "闪电球",
+        "气元素"
+      ]
+    },
+    {
+      "chain": [
+        "water sphere",
+        "water elemental"
+      ],
+      "chain_zh": [
+        "水球",
+        "水元素"
+      ]
+    },
+    {
+      "chain": [
+        "baby black dragon",
+        "young black dragon",
+        "adult black dragon",
+        "ancient black dragon"
+      ],
+      "chain_zh": [
+        "黑色雏龙",
+        "黑色幼龙",
+        "黑龙",
+        "古黑龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    },
+    {
+      "chain": [
+        "baby blue dragon",
+        "young blue dragon",
+        "adult blue dragon",
+        "ancient blue dragon"
+      ],
+      "chain_zh": [
+        "蓝色雏龙",
+        "蓝色幼龙",
+        "蓝龙",
+        "古蓝龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    },
+    {
+      "chain": [
+        "baby deep dragon",
+        "young deep dragon",
+        "adult deep dragon",
+        "ancient deep dragon"
+      ],
+      "chain_zh": [
+        "深渊雏龙",
+        "深渊幼龙",
+        "深渊龙",
+        "古深渊龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    },
+    {
+      "chain": [
+        "baby green dragon",
+        "young green dragon",
+        "adult green dragon",
+        "ancient green dragon"
+      ],
+      "chain_zh": [
+        "绿色雏龙",
+        "绿色幼龙",
+        "绿龙",
+        "古绿龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    },
+    {
+      "chain": [
+        "baby gold dragon",
+        "young gold dragon",
+        "adult gold dragon",
+        "ancient gold dragon"
+      ],
+      "chain_zh": [
+        "金色雏龙",
+        "金色幼龙",
+        "金龙",
+        "古金龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    },
+    {
+      "chain": [
+        "baby orange dragon",
+        "young orange dragon",
+        "adult orange dragon",
+        "ancient orange dragon"
+      ],
+      "chain_zh": [
+        "橙色雏龙",
+        "橙色幼龙",
+        "橙龙",
+        "古橙龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    },
+    {
+      "chain": [
+        "baby red dragon",
+        "young red dragon",
+        "adult red dragon",
+        "ancient red dragon"
+      ],
+      "chain_zh": [
+        "红色雏龙",
+        "红色幼龙",
+        "红龙",
+        "古红龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    },
+    {
+      "chain": [
+        "baby shimmering dragon",
+        "young shimmering dragon",
+        "adult shimmering dragon",
+        "ancient shimmering dragon"
+      ],
+      "chain_zh": [
+        "闪光雏龙",
+        "闪烁幼龙",
+        "闪烁之龙",
+        "古闪烁龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    },
+    {
+      "chain": [
+        "baby silver dragon",
+        "young silver dragon",
+        "adult silver dragon",
+        "ancient silver dragon"
+      ],
+      "chain_zh": [
+        "银色雏龙",
+        "银色幼龙",
+        "银龙",
+        "古银龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    },
+    {
+      "chain": [
+        "baby white dragon",
+        "young white dragon",
+        "adult white dragon",
+        "ancient white dragon"
+      ],
+      "chain_zh": [
+        "白色雏龙",
+        "白色幼龙",
+        "白龙",
+        "古白龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    },
+    {
+      "chain": [
+        "baby yellow dragon",
+        "young yellow dragon",
+        "adult yellow dragon",
+        "ancient yellow dragon"
+      ],
+      "chain_zh": [
+        "黄色雏龙",
+        "黄色幼龙",
+        "黄龙",
+        "古黄龙"
+      ],
+      "note": "成年龙飞行，进化成远古龙后失去flight改为jumping"
+    }
+  ],
+  "shops": [
+    {
+      "name": "local butcher",
+      "zh": "local butcher",
+      "rarity": 0,
+      "stocks": [
+        "food",
+        "gem"
+      ]
+    },
+    {
+      "name": "general store",
+      "zh": "百货商店",
+      "rarity": 44,
+      "stocks": [
+        "List"
+      ]
+    },
+    {
+      "name": "gun mart",
+      "zh": "枪店",
+      "rarity": 2,
+      "stocks": [
+        "gem",
+        "weapon"
+      ]
+    },
+    {
+      "name": "used armour dealership",
+      "zh": "二手盔甲营销",
+      "rarity": 14,
+      "stocks": [
+        "armour",
+        "gem"
+      ]
+    },
+    {
+      "name": "second-hand stationery store",
+      "zh": "二手文具商店",
+      "rarity": 10,
+      "stocks": [
+        "book",
+        "gem",
+        "scroll"
+      ]
+    },
+    {
+      "name": "liquor emporium",
+      "zh": "酒馆",
+      "rarity": 10,
+      "stocks": [
+        "gem",
+        "potion"
+      ]
+    },
+    {
+      "name": "antique weapons outlet",
+      "zh": "古兵器店",
+      "rarity": 5,
+      "stocks": [
+        "gem",
+        "weapon"
+      ]
+    },
+    {
+      "name": "delicatessen",
+      "zh": "熟食店",
+      "rarity": 5,
+      "stocks": [
+        "food",
+        "gem"
+      ]
+    },
+    {
+      "name": "jewellers",
+      "zh": "珠宝店",
+      "rarity": 3,
+      "stocks": [
+        "amulet",
+        "gem",
+        "ring"
+      ]
+    },
+    {
+      "name": "quality apparel and accessories",
+      "zh": "优质的服装及配饰",
+      "rarity": 3,
+      "stocks": [
+        "gem",
+        "wand"
+      ]
+    },
+    {
+      "name": "hardware store",
+      "zh": "五金店",
+      "rarity": 3,
+      "stocks": [
+        "gem",
+        "tool"
+      ]
+    },
+    {
+      "name": "rare books",
+      "zh": "稀有书籍",
+      "rarity": 3,
+      "stocks": [
+        "book",
+        "gem"
+      ]
+    },
+    {
+      "name": "lighting store",
+      "zh": "灯具店",
+      "rarity": 3,
+      "stocks": [
+        "gem",
+        "tool"
+      ]
+    }
+  ],
+  "diets": [
+    {
+      "name": "inediate",
+      "materials": [],
+      "note": "不食(永不饿死/不能吃食物尸体): echo, archlich, ghost, air elemental 等",
+      "example_polymorph_entities": [
+        "echo(灵体)",
+        "disintegrator(分解者)",
+        "animate object(活化物件)",
+        "water sphere(水球)",
+        "flame sphere(火焰球)",
+        "frost sphere(冰冻球)",
+        "earth sphere(泥岩球)",
+        "shock sphere(闪电球)",
+        "air elemental(气元素)",
+        "ice elemental(冰元素)",
+        "earth elemental(地元素)",
+        "fire elemental(火元素)",
+        "water elemental(水元素)",
+        "djinni(灯神)",
+        "efreeti(火巨灵)",
+        "blinking eye(眨眼者)",
+        "bloodshot eye(血丝之眼)",
+        "floating eye(浮空巨眼)"
+      ]
+    },
+    {
+      "name": "omnivore",
+      "materials": [
+        "fruit",
+        "vegetable",
+        "animal"
+      ],
+      "note": "杂食(水果/蔬菜/肉类尸体): human, elf, dwarf, giant, orc 等",
+      "example_polymorph_entities": [
+        "dwarf(矮人)",
+        "halfling(半身人)",
+        "elf(精灵)",
+        "fairy(妖精)",
+        "gnome(侏儒)",
+        "human(人类)",
+        "kobold(狗头人)",
+        "lizardman(蜥蜴人)",
+        "orc(兽人)",
+        "satyr(山羊人)",
+        "tortle(龟行者)",
+        "giant cockroach(巨蟑螂)",
+        "acid blob(强酸污斑)",
+        "burbling blob(低鸣污斑)",
+        "jiggling blob(轻摇污斑)",
+        "lava blob(岩浆污斑)",
+        "quivering blob(颤抖污斑)",
+        "static blob(坚韧污斑)"
+      ]
+    },
+    {
+      "name": "carnivore",
+      "materials": [
+        "animal"
+      ],
+      "note": "肉食(仅吃肉类尸体, 不能吃面包蔬果): mind flayer, marilith, dragon, tiger 等",
+      "example_polymorph_entities": [
+        "demon(恶魔)",
+        "minotaur(牛头人)",
+        "dracon(龙裔)",
+        "couatl(羽蛇)",
+        "assassin bug(猎蝽)",
+        "fire ant(火蚁)",
+        "giant ant(巨蚁)",
+        "giant beetle(巨甲虫)",
+        "giant flea(巨蚤)",
+        "giant louse(巨虱)",
+        "giant tick(巨蜱)",
+        "killer bee(杀人蜂)",
+        "killer beetle(杀手甲虫)",
+        "migo drone(米戈工蜂)",
+        "migo warrior(米戈战士)",
+        "migo queen(米戈女皇)",
+        "snow ant(雪蚁)",
+        "soldier ant(兵蚁)"
+      ]
+    },
+    {
+      "name": "fabrivore",
+      "materials": [
+        "fruit",
+        "vegetable",
+        "wax",
+        "leather",
+        "hide",
+        "cloth",
+        "bone"
+      ],
+      "note": "皮布食(水果/蔬菜/蜡/皮革/毛皮/布/骨): 可吃皮甲/皮手套/布袋/蜡烛等 (如 moth, kobold? 查实体diet)",
+      "example_polymorph_entities": [
+        "brown pudding(褐色凝胶怪)",
+        "mouldy pudding(霉斑凝胶怪)"
+      ]
+    },
+    {
+      "name": "geophagy",
+      "materials": [
+        "stone",
+        "animal",
+        "hide",
+        "leather",
+        "gemstone",
+        "glass",
+        "bone"
+      ],
+      "note": "岩皮食(石头/宝石/玻璃/动物/皮/骨): 可吃宝石与皮甲 (如 earth elemental 等)",
+      "example_polymorph_entities": [
+        "giant(巨人)",
+        "troll(巨魔)",
+        "cyclops(独眼巨人)",
+        "ettin(双头巨人)",
+        "fire giant(火巨人)",
+        "frost giant(冰霜巨人)",
+        "giant king(巨人之王)",
+        "hill giant(丘陵巨人)",
+        "stone giant(岩石巨人)",
+        "storm giant(风暴巨人)",
+        "titan(泰坦巨人)",
+        "black troll(黑巨魔)",
+        "ice troll(寒冰巨魔)",
+        "olog-hai(强巨魔)",
+        "rock troll(岩石巨魔)",
+        "cave troll(洞穴巨魔)",
+        "two-headed troll(双头巨魔)",
+        "water troll(水巨魔)"
+      ]
+    },
+    {
+      "name": "hematophagy",
+      "materials": [],
+      "note": "嗜血食(吸食血液): vampire, bat 等",
+      "example_polymorph_entities": [
+        "tsetse fly(舌蝇)",
+        "vampire bat(吸血蝙蝠)",
+        "blood imp(血色恶魔)",
+        "vampire(吸血鬼)",
+        "vampire king(吸血鬼之王)",
+        "vampire lord(吸血鬼君主)",
+        "vampire mage(吸血鬼法师)",
+        "fire vampire(火焰吸血鬼)",
+        "star vampire(星吸血鬼)"
+      ]
+    },
+    {
+      "name": "herbivore",
+      "materials": [
+        "fruit",
+        "vegetable",
+        "paper"
+      ],
+      "note": "植食(水果/蔬菜/纸): 【可吃所有卷轴与魔法书!】如 pony, horse, unicorn, sheep, angel, changeling",
+      "example_polymorph_entities": [
+        "angel(天使)",
+        "changeling(变形人)",
+        "archangel(大天使)",
+        "astral deva(星界使徒)",
+        "monadic deva(元素使徒)",
+        "movanic deva(光暗使徒)",
+        "archon(亚空)",
+        "ki-rin(麒麟)",
+        "black wasp(黑蜂)",
+        "giant wasp(巨黄蜂)",
+        "queen bee(蜂后)",
+        "chicken(鸡)",
+        "cockatoo(凤头鹦鹉)",
+        "parrot(鹦鹉)",
+        "jellyfish(水母)",
+        "lichen(苔藓)",
+        "ochre jelly(赭石色凝冻)",
+        "abbot(修道院长)"
+      ]
+    },
+    {
+      "name": "lithivore",
+      "materials": [
+        "stone",
+        "sand",
+        "glass",
+        "clay",
+        "crystal",
+        "gemstone"
+      ],
+      "note": "食石(石头/沙/玻璃/粘土/水晶/宝石): 【可吃宝石/玻璃珠/水晶/石头!】如 xorn, stone golem",
+      "example_polymorph_entities": [
+        "rock mole(岩石鼹鼠)",
+        "umber hulk(土巨怪)",
+        "xorn(索尔石魔)"
+      ]
+    },
+    {
+      "name": "metalivore",
+      "materials": [
+        "tin",
+        "iron",
+        "copper",
+        "silver",
+        "gold",
+        "platinum",
+        "mithril"
+      ],
+      "note": "食金(锡/铁/铜/银/金/铂/秘银): 【可吃绝大多数戒指/护符/金属武器护甲/金币拿永久天赋抗性! 注意不能吃精金】如 rust monster, dragon? 查实体diet",
+      "example_polymorph_entities": [
+        "robot(机器人)",
+        "rust monster(锈蚀怪)",
+        "giant shoggoth(巨修格斯)",
+        "grey ooze(灰色粘液)",
+        "shoggoth(修格斯)"
+      ]
+    },
+    {
+      "name": "organivore",
+      "materials": [
+        "fruit",
+        "vegetable",
+        "wax",
+        "leather",
+        "hide",
+        "cloth",
+        "wood",
+        "paper",
+        "animal"
+      ],
+      "note": "食有机(蔬果/蜡/皮/毛皮/布/木/纸/肉): 【除了金属石头外全通吃! 卷轴/书/木魔杖/皮甲/布/食物全吃!】如 gelatinous cube, plasmoid",
+      "example_polymorph_entities": [
+        "plasmoid(凝质体)",
+        "gelatinous cube(胶状立方)"
+      ]
+    },
+    {
+      "name": "plastivore",
+      "materials": [
+        "plastic"
+      ],
+      "note": "",
+      "example_polymorph_entities": []
+    },
+    {
+      "name": "xylophagy",
+      "materials": [
+        "wood",
+        "paper"
+      ],
+      "note": "食木(木/纸): 【可吃木制魔杖/木弓/木棍/木箱+卷轴/书!】如 termite 等",
+      "example_polymorph_entities": [
+        "giant termite(巨白蚁)"
+      ]
+    }
+  ],
+  "polymorph_forms": [
+    {
+      "category": "食性吃装形态(变身吃物品永久拿属性/抗性/天赋)",
+      "forms": [
+        {
+          "entity": "rust monster (锈蚀怪) / gray ooze (灰泥怪) / green slime (绿史莱姆)",
+          "diet": "metalivore",
+          "why": "吃全部锡/铁/铜/银/金/铂/秘银制的戒指/护符/魔杖/金币/武器护甲拿永久天赋抗性(精金除外!)"
+        },
+        {
+          "entity": "gelatinous cube (凝胶块) / black pudding (黑布丁)",
+          "diet": "organivore",
+          "why": "除金属石头外全通吃: 卷轴/魔法书/木魔杖/木弓/皮甲/布袋/蜡烛全吞拿天赋"
+        },
+        {
+          "entity": "pony / horse / unicorn (小马/马/独角兽)",
+          "diet": "herbivore",
+          "why": "可吃纸质卷轴与魔法书(包含鉴定卷轴全鉴背包!)"
+        },
+        {
+          "entity": "xorn (索尔怪) / earth elemental (土元素)",
+          "diet": "lithivore / geophagy",
+          "why": "可吃宝石/水晶/玻璃珠/石头(xorn还兼备穿墙+火寒石免疫+有手脚可穿全套装备!)"
+        }
+      ]
+    },
+    {
+      "category": "特殊机制与神级被动形态",
+      "forms": [
+        {
+          "entity": "adult/ancient silver dragon (成年/远古银龙)",
+          "why": "天生反射(reflection)+飞行+隐身侦测+夜视+眠抗+自带加速haste+力场吐息+高防(25+)"
+        },
+        {
+          "entity": "xorn (索尔怪)",
+          "why": "唯一兼备穿墙(phasing)+有手有脚有头可穿全套装备+火寒石化免疫的战斗穿墙形态"
+        },
+        {
+          "entity": "archlich / demilich (大巫妖/半巫妖)",
+          "why": "不食(inediate)+魔法/寒/毒/吸取/睡眠免疫+自带强力死灵/传送/魔法书法术"
+        },
+        {
+          "entity": "blink dog / phase spider (闪现犬/相位蜘蛛)",
+          "why": "闪现/相位机动"
+        }
+      ]
+    },
+    {
+      "category": "多段普攻与普攻特效战斗形态",
+      "forms": [
+        {
+          "entity": "marilith (六臂蛇魔)",
+          "why": "有手(Hands:true), 一次攻击打出6段(2×武器4d5+4×爪击2d4), 免疫火/毒/吸取"
+        },
+        {
+          "entity": "cockatrice / pyrolisk (鸡头蛇怪/火蜥蜴)",
+          "why": "普攻touch直接附带石化(petrifying)或火伤, 且自带石化/毒免疫"
+        },
+        {
+          "entity": "mind flayer / master mind flayer (灵吸怪)",
+          "why": "有手有脚+飞行+魔法抗性+多段触手吸取敌人智力(INT)并附带失忆"
+        },
+        {
+          "entity": "vampire lord (吸血鬼领主)",
+          "why": "吸血+吸级+飞行+黑暗视觉+高速"
+        },
+        {
+          "entity": "disenchanter (附魔破坏者)",
+          "why": "普攻直接抹消/降级敌人身上的装备强化值"
+        }
+      ]
+    }
+  ]
+}

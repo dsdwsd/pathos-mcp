@@ -1,0 +1,34 @@
+# Python build & cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# .NET build artifacts
+**/bin/
+**/obj/
+*.dll
+*.exe
+*.pdb
+*.user
+
+# Runtime, game binaries, environment & sensitive files
+logs/
+Game/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+*.tmp
+
+# IDE & OS files
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db

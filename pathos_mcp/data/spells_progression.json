@@ -1,0 +1,1039 @@
+{
+  "acid stream": {
+    "name": "acid stream",
+    "zh": "强酸之流",
+    "school": "evocation",
+    "level": 4,
+    "base_mana": 20,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: acid",
+    "tiers": {
+      "unskilled": "Beam(1d4 + 2) | HarmEntity(acid, 4d6)",
+      "proficient": "Beam(1d4 + 3) | HarmEntity(acid, 6d6) | ApplyTransient(rage, 2d4 + 2)",
+      "specialist": "Beam(1d4 + 5) | HarmEntity(acid, 8d6) | ApplyTransient(rage, 3d4 + 3)",
+      "expert": "Beam(1d4 + 7) | HarmEntity(acid, 10d6) | ApplyTransient(rage, 4d4 + 4)",
+      "master": "Beam(1d4 + 9) | HarmEntity(acid, 12d6) | ApplyTransient(rage, 5d4 + 5)",
+      "champion": "Beam(1d4 + 11) | HarmEntity(acid, 14d6) | ApplyTransient(rage, 6d4 + 6)"
+    }
+  },
+  "animate dead": {
+    "name": "animate dead",
+    "zh": "腐化术",
+    "school": "necromancy",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "AnimateRevenant(CorruptProperty: rage, CorruptDice: 6d10)",
+      "proficient": "AnimateRevenant(CorruptProperty: null, CorruptDice: 0)",
+      "specialist": "AnimateRevenant(CorruptProperty: null, CorruptDice: 0)",
+      "expert": "AnimateRevenant(CorruptProperty: null, CorruptDice: 0)",
+      "master": "AnimateRevenant(CorruptProperty: null, CorruptDice: 0)",
+      "champion": "AnimateRevenant(CorruptProperty: null, CorruptDice: 0)"
+    }
+  },
+  "animate object": {
+    "name": "animate object",
+    "zh": "活化物件",
+    "school": "enchantment",
+    "level": 5,
+    "base_mana": 25,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(1d4 + 1) | 作用于物品 | AnimateObject(ObjectEntity: animate_object, CorruptProperty: rage, CorruptDice: 6d10)",
+      "proficient": "Strike(1d4 + 3) | 作用于物品 | AnimateObject(ObjectEntity: animate_object, CorruptProperty: null, CorruptDice: 0)",
+      "specialist": "Strike(1d4 + 5) | 作用于物品 | AnimateObject(ObjectEntity: animate_object, CorruptProperty: null, CorruptDice: 0)",
+      "expert": "Strike(1d4 + 7) | 作用于物品 | AnimateObject(ObjectEntity: animate_object, CorruptProperty: null, CorruptDice: 0)",
+      "master": "Strike(1d4 + 9) | 作用于物品 | AnimateObject(ObjectEntity: animate_object, CorruptProperty: null, CorruptDice: 0)",
+      "champion": "Strike(1d4 + 11) | 作用于物品 | AnimateObject(ObjectEntity: animate_object, CorruptProperty: null, CorruptDice: 0)"
+    }
+  },
+  "cancellation": {
+    "name": "cancellation",
+    "zh": "撤销",
+    "school": "transmutation",
+    "level": 7,
+    "base_mana": 35,
+    "mana_reduction_per_star": 4,
+    "resistance_note": "受魔法抗性(magical)检定抵抗",
+    "tiers": {
+      "unskilled": "Strike(1d4 + 1) | 作用于物品 | Cancellation(magical)",
+      "proficient": "Strike(1d4 + 3) | 作用于物品 | Cancellation(magical)",
+      "specialist": "Strike(1d4 + 5) | 作用于物品 | Cancellation(magical)",
+      "expert": "Strike(1d4 + 7) | 作用于物品 | Cancellation(magical)",
+      "master": "Strike(1d4 + 9) | 作用于物品 | Cancellation(magical)",
+      "champion": "Strike(1d4 + 11) | 作用于物品 | Cancellation(magical)"
+    }
+  },
+  "charm": {
+    "name": "charm",
+    "zh": "魅惑",
+    "school": "enchantment",
+    "level": 3,
+    "base_mana": 15,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "受魔法抗性(magical)检定抵抗; 独特怪(IsUnique)与复仇者(Revenant)免疫",
+    "tiers": {
+      "unskilled": "Strike(1) | CharmEntity(magical, 10000t, Living)",
+      "proficient": "Strike(1) | CharmEntity(magical, 20000t, Living)",
+      "specialist": "Strike(2) | CharmEntity(magical, 30000t, Living)",
+      "expert": "Strike(3) | CharmEntity(magical, 40000t, Living)",
+      "master": "Strike(4) | CharmEntity(magical, 50000t, Living)",
+      "champion": "Strike(5) | CharmEntity(magical, 60000t, Living)"
+    }
+  },
+  "clairvoyance": {
+    "name": "clairvoyance",
+    "zh": "洞察力",
+    "school": "divination",
+    "level": 3,
+    "base_mana": 15,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(clairvoyance, 1d6)",
+      "proficient": "Strike(0) | ApplyTransient(clairvoyance, 3d6)",
+      "specialist": "Strike(0) | ApplyTransient(clairvoyance, 6d6)",
+      "expert": "Strike(0) | ApplyTransient(clairvoyance, 9d6)",
+      "master": "Strike(0) | ApplyTransient(clairvoyance, 12d6)",
+      "champion": "Strike(0) | ApplyTransient(clairvoyance, 15d6)"
+    }
+  },
+  "cone of cold": {
+    "name": "cone of cold",
+    "zh": "寒冰锥",
+    "school": "evocation",
+    "level": 5,
+    "base_mana": 25,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性; 麻痹/减速/眩晕被自由行动(free action)免疫; 混乱/幻觉被清晰(clarity)免疫; 受元素抗性减伤: cold",
+    "tiers": {
+      "unskilled": "Beam(1d4 + 1) | HarmEntity(cold, 4d4 + 4)",
+      "proficient": "Beam(1d4 + 3) | HarmEntity(cold, 6d4 + 6) | ApplyTransient(paralysis, 1d2 + 1)",
+      "specialist": "Beam(1d4 + 5) | HarmEntity(cold, 8d4 + 8) | ApplyTransient(paralysis, 1d4 + 2)",
+      "expert": "Beam(1d4 + 7) | HarmEntity(cold, 10d4 + 10) | ApplyTransient(paralysis, 1d4 + 3)",
+      "master": "Beam(1d4 + 9) | HarmEntity(cold, 12d4 + 12) | ApplyTransient(paralysis, 1d4 + 4)",
+      "champion": "Beam(1d4 + 11) | HarmEntity(cold, 14d4 + 14) | ApplyTransient(paralysis, 1d4 + 5)"
+    }
+  },
+  "confusion": {
+    "name": "confusion",
+    "zh": "混乱",
+    "school": "enchantment",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 麻痹/减速/眩晕被自由行动(free action)免疫; 混乱/幻觉被清晰(clarity)免疫",
+    "tiers": {
+      "unskilled": "Strike(1) | ApplyTransient(confusion, 2d6)",
+      "proficient": "Strike(1) | ApplyTransient(confusion, 4d6)",
+      "specialist": "Strike(2) | ApplyTransient(confusion, 6d6)",
+      "expert": "Strike(3) | ApplyTransient(confusion, 8d6) | ApplyTransient(stunned, 1d6)",
+      "master": "Strike(4) | ApplyTransient(confusion, 10d6) | ApplyTransient(stunned, 2d6)",
+      "champion": "Strike(5) | ApplyTransient(confusion, 12d6) | ApplyTransient(stunned, 3d6)"
+    }
+  },
+  "bind undead": {
+    "name": "bind undead",
+    "zh": "死灵役使",
+    "school": "necromancy",
+    "level": 5,
+    "base_mana": 25,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "受魔法抗性(magical)检定抵抗; 独特怪(IsUnique)与复仇者(Revenant)免疫",
+    "tiers": {
+      "unskilled": "Strike(1) | CharmEntity(magical, 10000t, Undead)",
+      "proficient": "Strike(1) | CharmEntity(magical, 20000t, Undead)",
+      "specialist": "Strike(2) | CharmEntity(magical, 40000t, Undead)",
+      "expert": "Strike(3) | CharmEntity(magical, 60000t, Undead)",
+      "master": "Strike(4) | CharmEntity(magical, 80000t, Undead)",
+      "champion": "Strike(5) | CharmEntity(magical, 100000t, Undead)"
+    }
+  },
+  "create familiar": {
+    "name": "create familiar",
+    "zh": "侍灵创造",
+    "school": "conjuration",
+    "level": 6,
+    "base_mana": 30,
+    "mana_reduction_per_star": 4,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | 随机召唤[giant_bat/chicken/lichen/lizard/giant_cockroach/newt]",
+      "proficient": "Strike(0) | 随机召唤[kitten/little_dog/fledgling_raven/black_rat/monkey/pony]",
+      "specialist": "Strike(0) | 随机召唤[housecat/dog/juvenile_raven/pack_rat/ape/horse]",
+      "expert": "Strike(0) | 随机召唤[large_cat/large_dog/adult_raven/rat_king/carnivorous_ape/warhorse]",
+      "master": "Strike(0) | 随机召唤[tiger/leocrotta/wolverine/wyvern/bugbear/mountain_centaur]",
+      "champion": "Strike(0) | 随机召唤[komodo_dragon/sabretoothed_cat/pegasus/giant_scorpion/king_cobra/elephant/adult_white_dragon等11种]"
+    }
+  },
+  "curing": {
+    "name": "curing",
+    "zh": "疾病治愈",
+    "school": "clerical",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 恐惧(fear)不吃魔抗与自由行动，仅被清晰(clarity)/狂暴(rage)/踉跄(inebriation)免疫; 麻痹/减速/眩晕被自由行动(free action)免疫; 混乱/幻觉被清晰(clarity)免疫",
+    "tiers": {
+      "unskilled": "Strike(1) | RemoveTransient(blindness, deafness, inebriation)",
+      "proficient": "Strike(1) | 带病可放 | UnafflictEntity | RemoveTransient(blindness, deafness, inebriation, sickness)",
+      "specialist": "Strike(1) | 带病可放 | UnafflictEntity | RemoveTransient(blindness, deafness, inebriation, sickness, hallucination)",
+      "expert": "Strike(1) | 带病可放 | UnafflictEntity | RemoveTransient(blindness, deafness, inebriation, sickness, hallucination, confusion, stunned)",
+      "master": "Strike(1) | 带病可放 | UnafflictEntity | RemoveTransient(blindness, deafness, inebriation, sickness, hallucination, confusion, stunned, rage)",
+      "champion": "Strike(1) | 带病可放 | UnafflictEntity | RemoveTransient(blindness, deafness, inebriation, sickness, hallucination, confusion, stunned, rage, fear)"
+    }
+  },
+  "detect food": {
+    "name": "detect food",
+    "zh": "食物侦测",
+    "school": "divination",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | DetectItem(Sq10, food)",
+      "proficient": "Strike(0) | DetectItem(Sq15, food)",
+      "specialist": "Strike(0) | DetectItem(Sq20, food)",
+      "expert": "Strike(0) | DetectItem(Sq25, food, potion)",
+      "master": "Strike(0) | DetectItem(Sq30, food, potion)",
+      "champion": "Strike(0) | DetectItem(Sq35, food, potion)"
+    }
+  },
+  "detect monsters": {
+    "name": "detect monsters",
+    "zh": "怪物侦测",
+    "school": "divination",
+    "level": 1,
+    "base_mana": 5,
+    "mana_reduction_per_star": 1,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | DetectEntity(Sq10)",
+      "proficient": "Strike(0) | DetectEntity(Sq15)",
+      "specialist": "Strike(0) | DetectEntity(Sq20)",
+      "expert": "Strike(0) | DetectEntity(Sq25)",
+      "master": "Strike(0) | DetectEntity(Sq30)",
+      "champion": "Strike(0) | DetectEntity(Sq35)"
+    }
+  },
+  "detect treasure": {
+    "name": "detect treasure",
+    "zh": "宝藏侦测",
+    "school": "divination",
+    "level": 4,
+    "base_mana": 20,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | DetectItem(Sq10, gem)",
+      "proficient": "Strike(0) | DetectItem(Sq15, gem)",
+      "specialist": "Strike(0) | DetectItem(Sq20, gem, ring)",
+      "expert": "Strike(0) | DetectItem(Sq25, gem, ring, amulet)",
+      "master": "Strike(0) | DetectItem(Sq30, gem, ring, amulet, wand)",
+      "champion": "Strike(0) | DetectItem(Sq35, gem, ring, amulet, wand, book)"
+    }
+  },
+  "detect unseen": {
+    "name": "detect unseen",
+    "zh": "不可见侦测",
+    "school": "divination",
+    "level": 3,
+    "base_mana": 15,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(see_invisible, 1d15 + 16)",
+      "proficient": "Strike(1) | ApplyTransient(see_invisible, 1d15 + 91)",
+      "specialist": "Strike(2) | ApplyTransient(see_invisible, 1d15 + 121) | ApplyTransient(searching, 1d15 + 121)",
+      "expert": "Strike(3) | ApplyTransient(see_invisible, 1d15 + 151) | ApplyTransient(searching, 1d15 + 151)",
+      "master": "Strike(4) | Searching(Sq5) | ApplyTransient(see_invisible, 1d15 + 181) | ApplyTransient(searching, 1d15 + 181)",
+      "champion": "Strike(5) | Searching(Sq10) | ApplyTransient(see_invisible, 1d15 + 211) | ApplyTransient(searching, 1d15 + 211)"
+    }
+  },
+  "dig": {
+    "name": "dig",
+    "zh": "挖掘",
+    "school": "transmutation",
+    "level": 5,
+    "base_mana": 25,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Beam(1d4 + 1) | 穿透 | Digging(digging)",
+      "proficient": "Beam(1d4 + 3) | 穿透 | Digging(digging)",
+      "specialist": "Beam(1d4 + 5) | 穿透 | Digging(digging)",
+      "expert": "Beam(1d4 + 7) | 穿透 | Digging(digging)",
+      "master": "Beam(1d4 + 9) | 穿透 | Digging(digging)",
+      "champion": "Beam(1d4 + 11) | 穿透 | Digging(digging)"
+    }
+  },
+  "disintegrate": {
+    "name": "disintegrate",
+    "zh": "解离术",
+    "school": "transmutation",
+    "level": 7,
+    "base_mana": 35,
+    "mana_reduction_per_star": 4,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: disintegrate",
+    "tiers": {
+      "unskilled": "Beam(1d4 + 1) | HarmEntity(disintegrate, 4d6 + 4)",
+      "proficient": "Beam(1d4 + 3) | HarmEntity(disintegrate, 6d6 + 6)",
+      "specialist": "Beam(1d4 + 5) | HarmEntity(disintegrate, 8d6 + 8)",
+      "expert": "Beam(1d4 + 7) | HarmEntity(disintegrate, 10d6 + 10)",
+      "master": "Beam(1d4 + 9) | HarmEntity(disintegrate, 12d6 + 12)",
+      "champion": "Beam(1d4 + 11) | HarmEntity(disintegrate, 14d6 + 14)"
+    }
+  },
+  "drain life": {
+    "name": "drain life",
+    "zh": "生命吸取",
+    "school": "necromancy",
+    "level": 3,
+    "base_mana": 15,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: drain",
+    "tiers": {
+      "unskilled": "Strike(1) | DrainLife(drain, 1d6 + 1)",
+      "proficient": "Strike(1) | DrainLife(drain, 2d6 + 2)",
+      "specialist": "Strike(1d4 + 1) | DrainLife(drain, 3d6 + 3)",
+      "expert": "Strike(1d6 + 2) | DrainLife(drain, 4d6 + 4)",
+      "master": "Strike(1d8 + 3) | DrainLife(drain, 5d6 + 5)",
+      "champion": "Strike(1d8 + 4) | DrainLife(drain, 6d6 + 6)"
+    }
+  },
+  "healing": {
+    "name": "healing",
+    "zh": "治疗",
+    "school": "clerical",
+    "level": 1,
+    "base_mana": 5,
+    "mana_reduction_per_star": 1,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | HealEntity(5d2, 0)",
+      "proficient": "Strike(1) | HealEntity(5d2, 0)",
+      "specialist": "Strike(1) | HealEntity(10d2, 0)",
+      "expert": "Strike(1) | HealEntity(15d2, 0)",
+      "master": "Strike(1) | HealEntity(20d2, 0)",
+      "champion": "Strike(1) | HealEntity(25d2, 0)"
+    }
+  },
+  "extra healing": {
+    "name": "extra healing",
+    "zh": "强效治疗",
+    "school": "clerical",
+    "level": 3,
+    "base_mana": 15,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | HealEntity(5d4, 0)",
+      "proficient": "Strike(1) | HealEntity(5d4, 0)",
+      "specialist": "Strike(1) | HealEntity(10d4, 0)",
+      "expert": "Strike(1) | HealEntity(15d4, 0)",
+      "master": "Strike(1) | HealEntity(20d4, 0)",
+      "champion": "Strike(1) | HealEntity(25d4, 0)"
+    }
+  },
+  "full healing": {
+    "name": "full healing",
+    "zh": "全面治疗",
+    "school": "clerical",
+    "level": 5,
+    "base_mana": 25,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | HealEntity(5d8, 0)",
+      "proficient": "Strike(1) | HealEntity(5d8, 0)",
+      "specialist": "Strike(1) | HealEntity(10d8, 0)",
+      "expert": "Strike(1) | HealEntity(15d8, 0)",
+      "master": "Strike(1) | HealEntity(20d8, 0)",
+      "champion": "Strike(1) | HealEntity(25d8, 0)"
+    }
+  },
+  "fear": {
+    "name": "fear",
+    "zh": "恐惧",
+    "school": "enchantment",
+    "level": 3,
+    "base_mana": 15,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 恐惧(fear)不吃魔抗与自由行动，仅被清晰(clarity)/狂暴(rage)/踉跄(inebriation)免疫",
+    "tiers": {
+      "unskilled": "Strike(0) | AreaTransient(fear, 2d6, Living)",
+      "proficient": "Strike(0) | AreaTransient(fear, 3d6, Living)",
+      "specialist": "Strike(0) | AreaTransient(fear, 4d6, Living)",
+      "expert": "Strike(0) | AreaTransient(fear, 5d6, Living)",
+      "master": "Strike(0) | AreaTransient(fear, 6d6, Living)",
+      "champion": "Strike(0) | AreaTransient(fear, 7d7, Living)"
+    }
+  },
+  "finger of death": {
+    "name": "finger of death",
+    "zh": "死亡之指",
+    "school": "necromancy",
+    "level": 7,
+    "base_mana": 35,
+    "mana_reduction_per_star": 4,
+    "resistance_note": "受魔法抗性(magical)检定抵抗",
+    "tiers": {
+      "unskilled": "Strike(1) | 穿透 | Death(magical, Living, death, Cause: null)",
+      "proficient": "Strike(1) | 穿透 | Death(magical, Living, death, Cause: null)",
+      "specialist": "Strike(2) | 穿透 | Death(magical, Living, death, Cause: null)",
+      "expert": "Strike(3) | 穿透 | Death(magical, Living, death, Cause: null)",
+      "master": "Strike(4) | 穿透 | Death(magical, Living, death, Cause: null)",
+      "champion": "Strike(5) | 穿透 | Death(magical, Living, death, Cause: null)"
+    }
+  },
+  "fireball": {
+    "name": "fireball",
+    "zh": "火球",
+    "school": "evocation",
+    "level": 4,
+    "base_mana": 20,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: fire",
+    "tiers": {
+      "unskilled": "Explosion(1d6) | HarmEntity(fire, 6d6)",
+      "proficient": "Explosion(1d6 + 3) | HarmEntity(fire, 6d6)",
+      "specialist": "Explosion(1d6 + 4) | HarmEntity(fire, 8d6) | ApplyTransient(deafness, 1d6 + 1)",
+      "expert": "Explosion(1d6 + 5) | HarmEntity(fire, 10d6) | ApplyTransient(deafness, 2d6 + 2)",
+      "master": "Explosion(1d6 + 6) | HarmEntity(fire, 12d6) | ApplyTransient(deafness, 4d6 + 4)",
+      "champion": "Explosion(1d6 + 7) | HarmEntity(fire, 14d6) | ApplyTransient(deafness, 6d6 + 6)"
+    }
+  },
+  "ice storm": {
+    "name": "ice storm",
+    "zh": "冰风暴",
+    "school": "evocation",
+    "level": 4,
+    "base_mana": 20,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性; 麻痹/减速/眩晕被自由行动(free action)免疫; 受元素抗性减伤: cold",
+    "tiers": {
+      "unskilled": "Explosion(1d6 + 2) | HarmEntity(cold, 2d4 + 2)",
+      "proficient": "Explosion(1d6 + 3) | HarmEntity(cold, 4d4 + 4)",
+      "specialist": "Explosion(1d6 + 4) | HarmEntity(cold, 6d4 + 6) | ApplyTransient(fumbling, 1d6 + 4)",
+      "expert": "Explosion(1d6 + 5) | HarmEntity(cold, 8d4 + 8) | ApplyTransient(fumbling, 1d6 + 4) | ApplyTransient(slowness, 1d6 + 4)",
+      "master": "Explosion(1d6 + 6) | HarmEntity(cold, 10d4 + 10) | ApplyTransient(fumbling, 1d6 + 4) | ApplyTransient(slowness, 1d6 + 4) | ApplyTransient(paralysis, 1d6 + 4)",
+      "champion": "Explosion(1d6 + 6) | HarmEntity(cold, 12d4 + 12) | ApplyTransient(fumbling, 1d6 + 6) | ApplyTransient(slowness, 1d6 + 6) | ApplyTransient(paralysis, 1d6 + 6)"
+    }
+  },
+  "flaming sphere": {
+    "name": "flaming sphere",
+    "zh": "火焰球侍灵",
+    "school": "conjuration",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: fire",
+    "tiers": {
+      "unskilled": "Strike(0) | CreateEntity(1, flame_sphere)",
+      "proficient": "Strike(0) | SummonEntity(1, Constructed: true, flame_sphere)",
+      "specialist": "Strike(2) | SummonEntity(1, Constructed: true, flame_sphere)",
+      "expert": "Strike(3) | SummonEntity(2, Constructed: true, flame_sphere)",
+      "master": "Strike(4) | SummonEntity(3, Constructed: true, flame_sphere)",
+      "champion": "Strike(5) | SummonEntity(4, Constructed: true, flame_sphere)"
+    }
+  },
+  "freezing sphere": {
+    "name": "freezing sphere",
+    "zh": "冰冻球侍灵",
+    "school": "conjuration",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: cold",
+    "tiers": {
+      "unskilled": "Strike(0) | CreateEntity(1, frost_sphere)",
+      "proficient": "Strike(0) | SummonEntity(1, Constructed: true, frost_sphere)",
+      "specialist": "Strike(2) | SummonEntity(1, Constructed: true, frost_sphere)",
+      "expert": "Strike(3) | SummonEntity(2, Constructed: true, frost_sphere)",
+      "master": "Strike(4) | SummonEntity(3, Constructed: true, frost_sphere)",
+      "champion": "Strike(5) | SummonEntity(4, Constructed: true, frost_sphere)"
+    }
+  },
+  "shocking sphere": {
+    "name": "shocking sphere",
+    "zh": "闪电球侍灵",
+    "school": "conjuration",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: shock",
+    "tiers": {
+      "unskilled": "Strike(0) | CreateEntity(1, shock_sphere)",
+      "proficient": "Strike(0) | SummonEntity(1, Constructed: true, shock_sphere)",
+      "specialist": "Strike(2) | SummonEntity(1, Constructed: true, shock_sphere)",
+      "expert": "Strike(3) | SummonEntity(2, Constructed: true, shock_sphere)",
+      "master": "Strike(4) | SummonEntity(3, Constructed: true, shock_sphere)",
+      "champion": "Strike(5) | SummonEntity(4, Constructed: true, shock_sphere)"
+    }
+  },
+  "soaking sphere": {
+    "name": "soaking sphere",
+    "zh": "水球侍灵",
+    "school": "conjuration",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: shock",
+    "tiers": {
+      "unskilled": "Strike(0) | CreateEntity(1, water_sphere)",
+      "proficient": "Strike(0) | SummonEntity(1, Constructed: true, water_sphere)",
+      "specialist": "Strike(2) | SummonEntity(1, Constructed: true, water_sphere)",
+      "expert": "Strike(3) | SummonEntity(2, Constructed: true, water_sphere)",
+      "master": "Strike(4) | SummonEntity(3, Constructed: true, water_sphere)",
+      "champion": "Strike(5) | SummonEntity(4, Constructed: true, water_sphere)"
+    }
+  },
+  "crushing sphere": {
+    "name": "crushing sphere",
+    "zh": "泥岩球侍灵",
+    "school": "conjuration",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: shock",
+    "tiers": {
+      "unskilled": "Strike(0) | CreateEntity(1, earth_sphere)",
+      "proficient": "Strike(0) | SummonEntity(1, Constructed: true, earth_sphere)",
+      "specialist": "Strike(2) | SummonEntity(1, Constructed: true, earth_sphere)",
+      "expert": "Strike(3) | SummonEntity(2, Constructed: true, earth_sphere)",
+      "master": "Strike(4) | SummonEntity(3, Constructed: true, earth_sphere)",
+      "champion": "Strike(5) | SummonEntity(4, Constructed: true, earth_sphere)"
+    }
+  },
+  "force bolt": {
+    "name": "force bolt",
+    "zh": "能量箭",
+    "school": "evocation",
+    "level": 1,
+    "base_mana": 5,
+    "mana_reduction_per_star": 1,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(2d3 + 1) | 作用于物品 | 穿透 | HarmEntity(force, 1d6 + 1)",
+      "proficient": "Strike(2d3 + 2) | 作用于物品 | 穿透 | HarmEntity(force, 2d6 + 2)",
+      "specialist": "Strike(2d3 + 3) | 作用于物品 | 穿透 | HarmEntity(force, 3d6 + 3)",
+      "expert": "Strike(2d3 + 4) | 作用于物品 | 穿透 | HarmEntity(force, 4d6 + 4)",
+      "master": "Strike(2d3 + 5) | 作用于物品 | 穿透 | HarmEntity(force, 5d6 + 5)",
+      "champion": "Strike(2d3 + 6) | 作用于物品 | 穿透 | HarmEntity(force, 6d6 + 6)"
+    }
+  },
+  "haste": {
+    "name": "haste",
+    "zh": "加速",
+    "school": "abjuration",
+    "level": 3,
+    "base_mana": 15,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(quickness, 1d10 + 50)",
+      "proficient": "Strike(1) | ApplyTransient(quickness, 1d10 + 100)",
+      "specialist": "Strike(1) | ApplyTransient(quickness, 1d10 + 200)",
+      "expert": "Strike(1) | ApplyTransient(quickness, 1d10 + 300)",
+      "master": "Strike(1) | ApplyTransient(quickness, 1d10 + 400)",
+      "champion": "Strike(1) | ApplyTransient(quickness, 1d10 + 500)"
+    }
+  },
+  "identify": {
+    "name": "identify",
+    "zh": "鉴定",
+    "school": "divination",
+    "level": 5,
+    "base_mana": 25,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Plain(0) | IdentifyItem(All: false, Sanctity: null)",
+      "proficient": "IdentifyItem(All: false, Sanctity: null)",
+      "champion": "Strike(0) | IdentifyItem(All: true, Sanctity: null)",
+      "specialist": "IdentifyItem(All: false, Sanctity: null) (同前阶)",
+      "expert": "IdentifyItem(All: false, Sanctity: null) (同前阶)",
+      "master": "IdentifyItem(All: false, Sanctity: null) (同前阶)"
+    }
+  },
+  "invisibility": {
+    "name": "invisibility",
+    "zh": "隐身",
+    "school": "abjuration",
+    "level": 4,
+    "base_mana": 20,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(invisibility, 1d15 + 16)",
+      "proficient": "Strike(1) | ApplyTransient(invisibility, 1d15 + 31)",
+      "specialist": "Strike(1) | ApplyTransient(invisibility, 1d15 + 61)",
+      "expert": "Strike(1) | ApplyTransient(invisibility, 1d15 + 91)",
+      "master": "Strike(1) | ApplyTransient(invisibility, 1d15 + 121)",
+      "champion": "Strike(1) | ApplyTransient(invisibility, 1d15 + 151)"
+    }
+  },
+  "blinking": {
+    "name": "blinking",
+    "zh": "闪现",
+    "school": "abjuration",
+    "level": 1,
+    "base_mana": 5,
+    "mana_reduction_per_star": 1,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(blinking, 1d15 + 16)",
+      "proficient": "Strike(1) | ApplyTransient(blinking, 1d15 + 31)",
+      "specialist": "Strike(1) | ApplyTransient(blinking, 1d15 + 61)",
+      "expert": "Strike(1) | ApplyTransient(blinking, 1d15 + 91)",
+      "master": "Strike(1) | ApplyTransient(blinking, 1d15 + 121)",
+      "champion": "Strike(1) | ApplyTransient(blinking, 1d15 + 151)"
+    }
+  },
+  "phasing": {
+    "name": "phasing",
+    "zh": "相位转移",
+    "school": "enchantment",
+    "level": 6,
+    "base_mana": 30,
+    "mana_reduction_per_star": 4,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(phasing, 1d15 + 16)",
+      "proficient": "Strike(1) | ApplyTransient(phasing, 1d15 + 31)",
+      "specialist": "Strike(1) | ApplyTransient(phasing, 1d15 + 61)",
+      "expert": "Strike(1) | ApplyTransient(phasing, 1d15 + 91)",
+      "master": "Strike(1) | ApplyTransient(phasing, 1d15 + 121)",
+      "champion": "Strike(1) | ApplyTransient(phasing, 1d15 + 151)"
+    }
+  },
+  "jumping": {
+    "name": "jumping",
+    "zh": "跳跃",
+    "school": "abjuration",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(jumping, 1d15 + 16)",
+      "proficient": "Strike(1) | ApplyTransient(jumping, 1d15 + 31)",
+      "specialist": "Strike(1) | ApplyTransient(jumping, 1d15 + 61)",
+      "expert": "Strike(1) | ApplyTransient(jumping, 1d15 + 91)",
+      "master": "Strike(1) | ApplyTransient(jumping, 1d15 + 121)",
+      "champion": "Strike(1) | ApplyTransient(jumping, 1d15 + 151)"
+    }
+  },
+  "knock": {
+    "name": "knock",
+    "zh": "开锁",
+    "school": "transmutation",
+    "level": 1,
+    "base_mana": 5,
+    "mana_reduction_per_star": 1,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(1) | 作用于物品 | Opening",
+      "proficient": "Strike(1d4 + 1) | 作用于物品 | Opening",
+      "specialist": "Strike(1d4 + 3) | 作用于物品 | Opening",
+      "expert": "Strike(1d4 + 5) | 作用于物品 | Opening",
+      "master": "Strike(1d4 + 7) | 作用于物品 | Opening | CreateNook",
+      "champion": "Strike(1d4 + 9) | 作用于物品 | Opening | CreateNook"
+    }
+  },
+  "levitation": {
+    "name": "levitation",
+    "zh": "漂浮",
+    "school": "abjuration",
+    "level": 4,
+    "base_mana": 20,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(levitation, 1d140 + 10)",
+      "proficient": "Strike(1) | ApplyTransient(levitation, 1d140 + 100)",
+      "specialist": "Strike(1) | ApplyTransient(levitation, 1d140 + 200)",
+      "expert": "Strike(1) | ApplyTransient(flight, 1d140 + 100)",
+      "master": "Strike(1) | ApplyTransient(flight, 1d140 + 200)",
+      "champion": "Strike(1) | ApplyTransient(flight, 1d140 + 300)"
+    }
+  },
+  "lightning bolt": {
+    "name": "lightning bolt",
+    "zh": "闪电束",
+    "school": "evocation",
+    "level": 4,
+    "base_mana": 20,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: shock",
+    "tiers": {
+      "unskilled": "Beam(1d4 + 2) | HarmEntity(shock, 4d6)",
+      "proficient": "Beam(1d4 + 3) | HarmEntity(shock, 6d6) | ApplyTransient(blindness, 1d4 + 1)",
+      "specialist": "Beam(1d4 + 5) | HarmEntity(shock, 8d6) | ApplyTransient(blindness, 2d4 + 2)",
+      "expert": "Beam(1d4 + 7) | HarmEntity(shock, 10d6) | ApplyTransient(blindness, 3d4 + 3)",
+      "master": "Beam(1d4 + 9) | HarmEntity(shock, 12d6) | ApplyTransient(blindness, 4d4 + 4)",
+      "champion": "Beam(1d4 + 11) | HarmEntity(shock, 14d6) | ApplyTransient(blindness, 5d4 + 5)"
+    }
+  },
+  "living wall": {
+    "name": "living wall",
+    "zh": "活体墙",
+    "school": "necromancy",
+    "level": 6,
+    "base_mana": 30,
+    "mana_reduction_per_star": 4,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(1) | CreateEntity(1, living_wall)",
+      "proficient": "Strike(1) | SummonEntity(1, Constructed: true, living_wall)",
+      "specialist": "Strike(1) | SummonEntity(Dice.Two, Constructed: true, living_wall)",
+      "expert": "Strike(1) | SummonEntity(Dice.Three, Constructed: true, living_wall)",
+      "master": "Strike(1) | SummonEntity(Dice.Four, Constructed: true, living_wall)",
+      "champion": "Strike(1) | SummonEntity(Dice.Five, Constructed: true, living_wall)"
+    }
+  },
+  "darkness": {
+    "name": "darkness",
+    "zh": "黑暗",
+    "school": "necromancy",
+    "level": 1,
+    "base_mana": 5,
+    "mana_reduction_per_star": 1,
+    "resistance_note": "无视魔法抗性; 恐惧(fear)不吃魔抗与自由行动，仅被清晰(clarity)/狂暴(rage)/踉跄(inebriation)免疫; 沉默(silence)不吃魔抗与自由行动，无常规属性免疫，封死敌人施法",
+    "tiers": {
+      "unskilled": "Strike(0) | Light(false, Area) | ApplyTransient(deafness, 1d3 + 3)",
+      "proficient": "Strike(0) | Light(false, Area)",
+      "specialist": "Strike(0) | Light(false, Area) | AreaTransient(fear, 4d6, angel, human)",
+      "expert": "Strike(0) | Light(false, Area) | AreaTransient(fear, 4d6, angel, human) | AreaTransient(silence, 4d6 + 4)",
+      "master": "Strike(0) | Light(false, Area) | AreaTransient(fear, 4d6, Living) | AreaTransient(silence, 4d6 + 4)",
+      "champion": "Strike(0) | Light(false, Area) | AreaTransient(fear, 5d6, Living) | AreaTransient(silence, 5d6 + 5)"
+    }
+  },
+  "light": {
+    "name": "light",
+    "zh": "光芒",
+    "school": "abjuration",
+    "level": 1,
+    "base_mana": 5,
+    "mana_reduction_per_star": 1,
+    "resistance_note": "无视魔法抗性; 恐惧(fear)不吃魔抗与自由行动，仅被清晰(clarity)/狂暴(rage)/踉跄(inebriation)免疫",
+    "tiers": {
+      "unskilled": "Strike(0) | Light(true, Area) | ApplyTransient(blindness, 1d3 + 3)",
+      "proficient": "Strike(0) | Light(true, Area)",
+      "specialist": "Strike(0) | Light(true, Area) | AreaTransient(fear, 4d6, demon, vampire, orc)",
+      "expert": "Strike(0) | Light(true, Area) | AreaTransient(fear, 5d6, demon, vampire, orc) | AreaTransient(blindness, 3d6 + 3)",
+      "master": "Strike(0) | Light(true, Area) | AreaTransient(fear, 6d6, Undead.Union([demon, orc])) | AreaTransient(blindness, 4d6 + 4)",
+      "champion": "Strike(0) | Light(true, Area) | AreaTransient(fear, 7d6, Undead.Union([demon, orc])) | AreaTransient(blindness, 5d6 + 5)"
+    }
+  },
+  "magic mapping": {
+    "name": "magic mapping",
+    "zh": "魔法地图",
+    "school": "divination",
+    "level": 5,
+    "base_mana": 25,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | Mapping(Sq15, ThreeIn4)",
+      "proficient": "Strike(0) | Mapping(Sq15, Always)",
+      "specialist": "Strike(0) | Mapping(Sq20, Always)",
+      "expert": "Strike(0) | Mapping(Sq25, Always)",
+      "master": "Strike(0) | Mapping(Sq30, Always)",
+      "champion": "Strike(0) | Mapping(Sq35, Always)"
+    }
+  },
+  "magic missile": {
+    "name": "magic missile",
+    "zh": "魔法飞弹",
+    "school": "evocation",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "伤害受魔法抗性百分比减伤",
+    "tiers": {
+      "unskilled": "Beam(1d4 + 2) | HarmEntity(magical, 1d4 + 2)",
+      "proficient": "Beam(1d4 + 3) | HarmEntity(magical, 2d4 + 4)",
+      "specialist": "Beam(1d4 + 5) | HarmEntity(magical, 3d4 + 6)",
+      "expert": "Beam(1d4 + 7) | HarmEntity(magical, 4d4 + 8)",
+      "master": "Beam(1d4 + 9) | HarmEntity(magical, 5d4 + 10)",
+      "champion": "Beam(1d4 + 11) | HarmEntity(magical, 6d4 + 12)"
+    }
+  },
+  "poison blast": {
+    "name": "poison blast",
+    "zh": "毒液爆破",
+    "school": "evocation",
+    "level": 4,
+    "base_mana": 20,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性; 受元素抗性减伤: poison",
+    "tiers": {
+      "unskilled": "Beam(1d4 + 2) | HarmEntity(poison, 4d6)",
+      "proficient": "Beam(1d4 + 3) | HarmEntity(poison, 6d6) | ApplyTransient(sickness, 1d4 + 1)",
+      "specialist": "Beam(1d4 + 5) | HarmEntity(poison, 8d6) | ApplyTransient(sickness, 2d4 + 2)",
+      "expert": "Beam(1d4 + 7) | HarmEntity(poison, 10d6) | ApplyTransient(sickness, 3d4 + 3)",
+      "master": "Beam(1d4 + 9) | HarmEntity(poison, 12d6) | ApplyTransient(sickness, 4d4 + 4)",
+      "champion": "Beam(1d4 + 11) | HarmEntity(poison, 14d6) | ApplyTransient(sickness, 5d4 + 5)"
+    }
+  },
+  "polymorph": {
+    "name": "polymorph",
+    "zh": "变形",
+    "school": "transmutation",
+    "level": 6,
+    "base_mana": 30,
+    "mana_reduction_per_star": 4,
+    "resistance_note": "无视魔法抗性; 不变(unchanging)阻止变形; 变形控制(polymorph control)可自选形态",
+    "tiers": {
+      "unskilled": "Strike(0) | PolymorphEntity",
+      "proficient": "Strike(1) | PolymorphEntity",
+      "specialist": "Strike(1d4 + 3) | 作用于物品 | PolymorphEntityAndTrap",
+      "expert": "Strike(1d4 + 5) | 作用于物品 | PolymorphEntityAndTrap",
+      "master": "Strike(1d4 + 7) | 作用于物品 | PolymorphItemAndEntityAndTrap",
+      "champion": "Strike(1d4 + 9) | 作用于物品 | PolymorphItemAndEntityAndTrap"
+    }
+  },
+  "deflection": {
+    "name": "deflection",
+    "zh": "防护",
+    "school": "abjuration",
+    "level": 1,
+    "base_mana": 5,
+    "mana_reduction_per_star": 1,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(deflection, 1d15 + 16)",
+      "proficient": "Strike(1) | ApplyTransient(deflection, 1d15 + 31)",
+      "specialist": "Strike(1) | ApplyTransient(deflection, 1d15 + 61)",
+      "expert": "Strike(1) | ApplyTransient(deflection, 1d15 + 91)",
+      "master": "Strike(1) | ApplyTransient(deflection, 1d15 + 121)",
+      "champion": "Strike(1) | ApplyTransient(deflection, 1d15 + 151)"
+    }
+  },
+  "telekinesis": {
+    "name": "telekinesis",
+    "zh": "念力控制",
+    "school": "abjuration",
+    "level": 3,
+    "base_mana": 15,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(telekinesis, 1d15 + 16)",
+      "proficient": "Strike(1) | ApplyTransient(telekinesis, 1d15 + 31)",
+      "specialist": "Strike(1) | ApplyTransient(telekinesis, 1d15 + 61)",
+      "expert": "Strike(1) | ApplyTransient(telekinesis, 1d15 + 91)",
+      "master": "Strike(1) | ApplyTransient(telekinesis, 1d15 + 121)",
+      "champion": "Strike(1) | ApplyTransient(telekinesis, 1d15 + 151)"
+    }
+  },
+  "raise dead": {
+    "name": "raise dead",
+    "zh": "亡灵再起",
+    "school": "necromancy",
+    "level": 7,
+    "base_mana": 35,
+    "mana_reduction_per_star": 4,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "RaiseDeadEntity(Percent: 50, CorruptProperty: rage, CorruptDice: 6d10, LoyalOnly: false)",
+      "proficient": "RaiseDeadEntity(Percent: 20, CorruptProperty: null, CorruptDice: 0, LoyalOnly: false)",
+      "specialist": "RaiseDeadEntity(Percent: 40, CorruptProperty: null, CorruptDice: 0, LoyalOnly: false)",
+      "expert": "RaiseDeadEntity(Percent: 60, CorruptProperty: null, CorruptDice: 0, LoyalOnly: false)",
+      "master": "RaiseDeadEntity(Percent: 80, CorruptProperty: null, CorruptDice: 0, LoyalOnly: false)",
+      "champion": "RaiseDeadEntity(Percent: 100, CorruptProperty: null, CorruptDice: 0, LoyalOnly: false)"
+    }
+  },
+  "remove curse": {
+    "name": "remove curse",
+    "zh": "诅咒移除",
+    "school": "clerical",
+    "level": 5,
+    "base_mana": 25,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Plain(0) | RemoveCurse(1, Uncursed)",
+      "proficient": "RemoveCurse(1, Uncursed)",
+      "specialist": "无视惩罚可放 | UnpunishEntity | RemoveCurse(1, Uncursed)",
+      "expert": "无视惩罚可放 | UnpunishEntity | RemoveCurse(2, Uncursed)",
+      "master": "无视惩罚可放 | UnpunishEntity | RemoveCurse(3, Uncursed)",
+      "champion": "无视惩罚可放 | UnpunishEntity | RemoveCurse(4, Uncursed)"
+    }
+  },
+  "regenerate": {
+    "name": "regenerate",
+    "zh": "生命恢复",
+    "school": "clerical",
+    "level": 4,
+    "base_mana": 20,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | ApplyTransient(life_regeneration, 1d60)",
+      "proficient": "Strike(0) | ApplyTransient(life_regeneration, 3d60)",
+      "specialist": "Strike(1) | ApplyTransient(life_regeneration, 6d60)",
+      "expert": "Strike(1) | ApplyTransient(life_regeneration, 9d60)",
+      "master": "Strike(1) | ApplyTransient(life_regeneration, 12d60)",
+      "champion": "Strike(1) | ApplyTransient(life_regeneration, 15d60)"
+    }
+  },
+  "restoration": {
+    "name": "restoration",
+    "zh": "能力恢复",
+    "school": "clerical",
+    "level": 4,
+    "base_mana": 20,
+    "mana_reduction_per_star": 3,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | RestoreAbility",
+      "proficient": "Strike(1) | RestoreAbility",
+      "specialist": "Strike(1) | RestoreAbility (同前阶)",
+      "expert": "Strike(1) | RestoreAbility (同前阶)",
+      "master": "Strike(1) | RestoreAbility (同前阶)",
+      "champion": "Strike(1) | RestoreAbility (同前阶)"
+    }
+  },
+  "walling": {
+    "name": "walling",
+    "zh": "造墙术",
+    "school": "transmutation",
+    "level": 6,
+    "base_mana": 30,
+    "mana_reduction_per_star": 4,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(1) | CreateBarrier(Illusionary, Barrier: null)",
+      "proficient": "Strike(1) | ConvertBlockToBarrier | CreateBarrier(Illusionary, Barrier: null)",
+      "specialist": "Strike(1) | ConvertBlockToBarrier | CreateBarrier(Solid, Barrier: null)",
+      "expert": "Strike(1) | ConvertBlockToBarrier | CreateBarrier(Solid, Barrier: null) (同前阶)",
+      "master": "Strike(1) | ConvertBlockToBarrier | CreateBarrier(Solid, Barrier: null) (同前阶)",
+      "champion": "Strike(1) | ConvertBlockToBarrier | CreateBarrier(Solid, Barrier: null) (同前阶)"
+    }
+  },
+  "sleep": {
+    "name": "sleep",
+    "zh": "睡眠",
+    "school": "enchantment",
+    "level": 1,
+    "base_mana": 5,
+    "mana_reduction_per_star": 1,
+    "resistance_note": "无视魔法抗性; 睡眠受睡眠抗性(sleep)与自由行动豁免",
+    "tiers": {
+      "unskilled": "Beam(1d4 + 2) | ApplyTransient(sleeping, 10d4)",
+      "proficient": "Beam(1d4 + 3) | ApplyTransient(sleeping, 10d6)",
+      "specialist": "Beam(1d4 + 5) | ApplyTransient(sleeping, 10d8)",
+      "expert": "Beam(1d4 + 7) | ApplyTransient(sleeping, 10d10)",
+      "master": "Beam(1d4 + 9) | ApplyTransient(sleeping, 10d12)",
+      "champion": "Beam(1d4 + 11) | ApplyTransient(sleeping, 10d14)"
+    }
+  },
+  "slow": {
+    "name": "slow",
+    "zh": "缓慢",
+    "school": "enchantment",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 麻痹/减速/眩晕被自由行动(free action)免疫",
+    "tiers": {
+      "unskilled": "Strike(1d4 + 2) | ApplyTransient(slowness, 5d6 + 5)",
+      "proficient": "Strike(1d4 + 3) | ApplyTransient(slowness, 10d6 + 10)",
+      "specialist": "Strike(1d4 + 5) | ApplyTransient(slowness, 20d6 + 20)",
+      "expert": "Strike(1d4 + 7) | ApplyTransient(slowness, 30d6 + 30)",
+      "master": "Strike(1d4 + 9) | ApplyTransient(slowness, 40d6 + 40)",
+      "champion": "Strike(1d4 + 11) | ApplyTransient(slowness, 50d6 + 50)"
+    }
+  },
+  "summoning": {
+    "name": "summoning",
+    "zh": "召唤",
+    "school": "conjuration",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | CreateEntity(1)",
+      "proficient": "Strike(0) | CreateEntity(1)",
+      "specialist": "Strike(0) | CreateEntity(2)",
+      "expert": "Strike(0) | CreateEntity(3)",
+      "master": "Strike(0) | CreateEntity(4)",
+      "champion": "Strike(0) | CreateEntity(5)"
+    }
+  },
+  "teleport away": {
+    "name": "teleport away",
+    "zh": "传送",
+    "school": "abjuration",
+    "level": 6,
+    "base_mana": 30,
+    "mana_reduction_per_star": 4,
+    "resistance_note": "无视魔法抗性",
+    "tiers": {
+      "unskilled": "Strike(0) | TeleportEntity(teleportation)",
+      "proficient": "Strike(1) | TeleportEntity(teleportation)",
+      "specialist": "Strike(1d4 + 3) | TeleportEntity(teleportation)",
+      "expert": "Strike(1d4 + 5) | 作用于物品 | TeleportFloorItem | TeleportEntity(teleportation)",
+      "master": "Strike(1d4 + 7) | 作用于物品 | TeleportFloorItem | TeleportEntity(teleportation)",
+      "champion": "Strike(1d4 + 9) | 作用于物品 | TeleportFloorItem | TeleportEntity(teleportation)"
+    }
+  },
+  "toxic spray": {
+    "name": "toxic spray",
+    "zh": "毒液喷射",
+    "school": "transmutation",
+    "level": 3,
+    "base_mana": 15,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 麻痹/减速/眩晕被自由行动(free action)免疫; 混乱/幻觉被清晰(clarity)免疫; 受元素抗性减伤: acid",
+    "tiers": {
+      "unskilled": "Strike(2d3 + 1) | HarmEntity(acid, 1d6 + 1)",
+      "proficient": "Strike(2d3 + 2) | HarmEntity(acid, 2d6 + 2)",
+      "specialist": "Strike(2d3 + 3) | 穿透 | HarmEntity(acid, 3d6 + 3) | ApplyTransient(hallucination, 2d6)",
+      "expert": "Strike(2d3 + 4) | 穿透 | HarmEntity(acid, 4d6 + 4) | ApplyTransient(hallucination, 3d6) | ApplyTransient(confusion, 3d6)",
+      "master": "Strike(2d3 + 6) | 穿透 | HarmEntity(acid, 5d6 + 5) | ApplyTransient(hallucination, 4d6) | ApplyTransient(stunned, 4d6)",
+      "champion": "Strike(2d3 + 8) | 穿透 | HarmEntity(acid, 6d6 + 6) | ApplyTransient(hallucination, 5d6) | ApplyTransient(stunned, 5d6)"
+    }
+  },
+  "turn undead": {
+    "name": "turn undead",
+    "zh": "死灵驱散",
+    "school": "clerical",
+    "level": 3,
+    "base_mana": 15,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 恐惧(fear)不吃魔抗与自由行动，仅被清晰(clarity)/狂暴(rage)/踉跄(inebriation)免疫",
+    "tiers": {
+      "unskilled": "Strike(1) | 对特定类(Undead, T => T.HarmEntity(physical, 2d6 + 2)) | AreaTransient(fear, 2d6, Undead)",
+      "proficient": "Strike(1) | 对特定类(Undead, T => T.HarmEntity(physical, 4d6 + 4)) | AreaTransient(fear, 3d6, Undead)",
+      "specialist": "Strike(2) | 对特定类(Undead, T => T.HarmEntity(physical, 6d6 + 6)) | AreaTransient(fear, 4d6, Undead)",
+      "expert": "Strike(3) | 对特定类(Undead, T => T.HarmEntity(physical, 8d6 + 8)) | AreaTransient(fear, 5d6, Undead)",
+      "master": "Strike(4) | 对特定类(Undead, T => T.HarmEntity(physical, 10d6 + 10)) | AreaTransient(fear, 6d6, Undead)",
+      "champion": "Strike(5) | 对特定类(Undead, T => T.HarmEntity(physical, 12d6 + 12)) | AreaTransient(fear, 7d6, Undead)"
+    }
+  },
+  "wizard lock": {
+    "name": "wizard lock",
+    "zh": "法师之锁",
+    "school": "transmutation",
+    "level": 2,
+    "base_mana": 10,
+    "mana_reduction_per_star": 2,
+    "resistance_note": "无视魔法抗性; 麻痹/减速/眩晕被自由行动(free action)免疫",
+    "tiers": {
+      "unskilled": "Strike(1) | 作用于物品 | Locking",
+      "proficient": "Strike(1d4 + 1) | 作用于物品 | Locking",
+      "specialist": "Strike(1d4 + 3) | 作用于物品 | 穿透 | 对特定类([golem], T => T.ApplyTransient(paralysis, 1)) | Locking",
+      "expert": "Strike(1d4 + 5) | 作用于物品 | 穿透 | 对特定类([golem], T => T.ApplyTransient(paralysis, 1d2)) | Locking",
+      "master": "Strike(1d4 + 7) | 作用于物品 | 穿透 | 对特定类([golem], T => T.ApplyTransient(paralysis, 1d4)) | Locking",
+      "champion": "Strike(1d4 + 9) | 作用于物品 | 穿透 | 对特定类([golem], T => T.ApplyTransient(paralysis, 2d4)) | Locking"
+    }
+  }
+}
